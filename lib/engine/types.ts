@@ -1,0 +1,100 @@
+export type Status = "confirmed" | "unclear" | "missing";
+export type Priority = 1 | 2 | 3;
+export type HitKind = "date" | "duration" | "money" | "responsibility" | "vague" | "hedge" | "pattern";
+
+export interface Item {
+  id: string;
+  slot: string;
+  label: string;
+  status: Status;
+  quote?: string;
+  span?: [number, number]; // code-point offsets in the ORIGINAL text
+  more?: { quote: string; span: [number, number] }[]; // extra mentions for list slots
+  reason?: string;
+  question?: string;
+  why?: string;
+  topic?: string;
+  value?: string; // text typed by the user; wins over quote in the brief
+  vague?: boolean;
+  priority: Priority;
+  source: "rule" | "llm" | "client-reply" | "user";
+  edited?: boolean;
+}
+
+export interface QuestionOut {
+  itemId: string;
+  text: string;
+  why: string;
+  priority: Priority;
+}
+
+export interface BriefRow {
+  slot: string;
+  label: string;
+  value?: string; // only ever set for confirmed items
+  note?: string;
+  confirmed: boolean;
+  edited?: boolean;
+}
+
+export interface ChecklistEntry {
+  id: string;
+  text: string;
+  kind: "deliver" | "confirm";
+}
+
+export interface Readiness {
+  confirmed: number;
+  total: number;
+}
+
+export interface View {
+  questions: QuestionOut[];
+  brief: BriefRow[];
+  checklist: ChecklistEntry[];
+  readiness: Readiness;
+}
+
+export interface AnalyzeResponse extends View {
+  mode: "ai" | "basic";
+  pack: string;
+  packName: string;
+  items: Item[];
+}
+
+export interface PackSlot {
+  slot: string;
+  label: string;
+  priority: Priority;
+  question: string;
+  why?: string;
+  kinds?: ("date" | "duration" | "money" | "responsibility")[];
+  patterns?: string[];
+  deliverable?: boolean;
+}
+
+export interface Pack {
+  id: string;
+  name: string;
+  detectKeywords: string[];
+  slots: PackSlot[];
+}
+
+export interface LexEntry {
+  id: string;
+  kind: "vague" | "hedge";
+  terms?: string[];
+  pattern?: string;
+  why: string;
+  question: string; // may contain {quote}
+  slot?: string;
+}
+
+export interface Hit {
+  kind: HitKind;
+  span: [number, number];
+  quote: string;
+  sentence: number;
+  certain?: boolean;
+  entry?: LexEntry;
+}

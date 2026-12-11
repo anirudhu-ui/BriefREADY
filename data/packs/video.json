@@ -1,0 +1,133 @@
+{
+ "id": "video",
+ "name": "Video / graphics",
+ "detectKeywords": [
+  "video",
+  "reel",
+  "reels",
+  "edit",
+  "animation",
+  "motion graphics",
+  "poster",
+  "thumbnail",
+  "graphics",
+  "youtube",
+  "shorts",
+  "promo",
+  "explainer"
+ ],
+ "slots": [
+  {
+   "slot": "client_business",
+   "label": "Client",
+   "priority": 2,
+   "question": "What is the business or organisation, and who are its customers?",
+   "patterns": [
+    "\\b(?:we|i)\\s+(?:run|own|manage|started|founded|operate)\\s+(?:a|an|the)?\\s*[^.!?\\n,]{3,60}?(?=\\s+(?:and|but|so|because|that|who)\\b|[,.!?\\n]|$)",
+    "\\bour\\s+(?:cafe|café|shop|store|company|startup|business|restaurant|clinic|studio|agency|firm|brand|school|ngo)\\b[^.!?\\n]{0,40}"
+   ]
+  },
+  {
+   "slot": "deliverable",
+   "label": "Deliverable",
+   "priority": 1,
+   "question": "What exactly should we deliver: a video, a reel, a poster, a set of graphics?",
+   "patterns": [
+    "\\b(?:video|reels?|poster|thumbnails?|animation|promo|explainer|shorts?|banner|graphics)\\b"
+   ],
+   "deliverable": true
+  },
+  {
+   "slot": "length",
+   "label": "Length",
+   "priority": 1,
+   "question": "How long should it be?",
+   "patterns": [
+    "\\b\\d+\\s*(?:seconds?|secs?|minutes?|mins?)\\b"
+   ]
+  },
+  {
+   "slot": "format",
+   "label": "Platform and format",
+   "priority": 1,
+   "question": "Where will it be posted, and in what shape (vertical, square, wide)?",
+   "patterns": [
+    "\\b(?:instagram|youtube|facebook|tiktok|linkedin|whatsapp|tv|reels?|shorts?|vertical|square|1080p|4k)\\b"
+   ]
+  },
+  {
+   "slot": "script",
+   "label": "Script",
+   "priority": 2,
+   "question": "Is there a script, or should we write one?",
+   "patterns": [
+    "\\b(?:script|voice-?over|voiceover|captions?|subtitles?)\\b[^.!?\\n]{0,30}"
+   ]
+  },
+  {
+   "slot": "footage",
+   "label": "Footage and assets",
+   "priority": 1,
+   "question": "What footage, photos or music will you provide?",
+   "kinds": [
+    "responsibility"
+   ],
+   "patterns": [
+    "\\b(?:footage|raw clips?|photos?|music|voice-?over)\\b[^.!?\\n]{0,30}"
+   ]
+  },
+  {
+   "slot": "visual_style",
+   "label": "Visual style",
+   "priority": 2,
+   "question": "How should it look? Please share two or three examples you like.",
+   "patterns": [
+    "\\bbrand (?:colou?rs?|guidelines)\\b[^.!?\\n]{0,30}",
+    "\\b(?:dark mode|light theme|dark theme)\\b"
+   ]
+  },
+  {
+   "slot": "references",
+   "label": "Reference examples",
+   "priority": 3,
+   "question": "Can you share two or three examples you like?"
+  },
+  {
+   "slot": "revisions",
+   "label": "Revision rounds",
+   "priority": 2,
+   "question": "How many rounds of changes are included?",
+   "patterns": [
+    "\\b(?:\\d+|one|two|three|four|five|unlimited)\\s+(?:rounds?\\s+of\\s+)?(?:revisions?|changes|edits|rounds)\\b"
+   ]
+  },
+  {
+   "slot": "deadline",
+   "label": "Deadline",
+   "priority": 1,
+   "question": "By what date do you need the final video?",
+   "kinds": [
+    "date",
+    "duration"
+   ]
+  },
+  {
+   "slot": "budget",
+   "label": "Budget",
+   "priority": 1,
+   "question": "What is the budget for this project, as a firm number or range?",
+   "kinds": [
+    "money"
+   ]
+  },
+  {
+   "slot": "acceptance",
+   "label": "Definition of done",
+   "priority": 1,
+   "question": "How will we both know the work is finished and approved?",
+   "patterns": [
+    "\\b(?:approved? by|sign(?:ed)? off|acceptance|definition of done|done when|final approval)\\b[^.!?\\n]{0,50}"
+   ]
+  }
+ ]
+}

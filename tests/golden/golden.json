@@ -1,0 +1,458 @@
+[
+ {
+  "id": "g-001",
+  "synthetic": true,
+  "project_type": "website",
+  "style": "dm",
+  "request_text": "hey need a website for my gym, home about pricing contact pages. 🙂 make it look good. Rs 30,000 max, live by 15 January 2027",
+  "expected": [
+   {
+    "slot": "deliverable",
+    "status": "confirmed"
+   },
+   {
+    "slot": "pages",
+    "status": "confirmed"
+   },
+   {
+    "slot": "budget",
+    "status": "confirmed"
+   },
+   {
+    "slot": "deadline",
+    "status": "confirmed"
+   },
+   {
+    "slot": "visual_style",
+    "status": "unclear"
+   },
+   {
+    "slot": "features",
+    "status": "missing"
+   },
+   {
+    "slot": "acceptance",
+    "status": "missing"
+   },
+   {
+    "slot": "client_provides",
+    "status": "missing"
+   }
+  ],
+  "split": "tune",
+  "labelled_by": "Claude (AI draft). Not yet reviewed by a human."
+ },
+ {
+  "id": "g-002",
+  "synthetic": true,
+  "project_type": "website",
+  "style": "email",
+  "request_text": "Hello,\r\n\r\nWe would like a modern online store for our handmade candles. Maybe 10 products to start. We’ll provide the photos. Budget is flexible, around 50k. Needed ASAP.\r\n\r\nThanks",
+  "expected": [
+   {
+    "slot": "deliverable",
+    "status": "confirmed"
+   },
+   {
+    "slot": "budget",
+    "status": "unclear"
+   },
+   {
+    "slot": "deadline",
+    "status": "unclear"
+   },
+   {
+    "slot": "client_provides",
+    "status": "confirmed"
+   },
+   {
+    "slot": "visual_style",
+    "status": "unclear"
+   },
+   {
+    "slot": "pages",
+    "status": "missing"
+   },
+   {
+    "slot": "acceptance",
+    "status": "missing"
+   }
+  ],
+  "split": "tune",
+  "labelled_by": "Claude (AI draft). Not yet reviewed by a human."
+ },
+ {
+  "id": "g-003",
+  "synthetic": true,
+  "project_type": "website",
+  "style": "very-short",
+  "request_text": "need a site for my clinic",
+  "expected": [
+   {
+    "slot": "deliverable",
+    "status": "confirmed"
+   },
+   {
+    "slot": "pages",
+    "status": "missing"
+   },
+   {
+    "slot": "budget",
+    "status": "missing"
+   },
+   {
+    "slot": "deadline",
+    "status": "missing"
+   }
+  ],
+  "split": "tune",
+  "labelled_by": "Claude (AI draft). Not yet reviewed by a human."
+ },
+ {
+  "id": "g-004",
+  "synthetic": true,
+  "project_type": "app",
+  "style": "voice-note",
+  "request_text": "so uh we want like an app, android and iphone, where students can see their timetable and get notifications. login with phone otp. quickly if possible, maybe in two months",
+  "expected": [
+   {
+    "slot": "deliverable",
+    "status": "confirmed"
+   },
+   {
+    "slot": "platforms",
+    "status": "confirmed"
+   },
+   {
+    "slot": "features",
+    "status": "confirmed"
+   },
+   {
+    "slot": "accounts",
+    "status": "confirmed"
+   },
+   {
+    "slot": "deadline",
+    "status": "unclear"
+   },
+   {
+    "slot": "budget",
+    "status": "missing"
+   },
+   {
+    "slot": "acceptance",
+    "status": "missing"
+   }
+  ],
+  "split": "tune",
+  "labelled_by": "Claude (AI draft). Not yet reviewed by a human."
+ },
+ {
+  "id": "g-005",
+  "synthetic": true,
+  "project_type": "app",
+  "style": "dm",
+  "request_text": "Build me a delivery app like Swiggy but simpler. Budget 2 lakh. I will send the logo and brand colours.",
+  "expected": [
+   {
+    "slot": "deliverable",
+    "status": "confirmed"
+   },
+   {
+    "slot": "references",
+    "status": "unclear"
+   },
+   {
+    "slot": "budget",
+    "status": "confirmed"
+   },
+   {
+    "slot": "client_provides",
+    "status": "confirmed"
+   },
+   {
+    "slot": "visual_style",
+    "status": "unclear"
+   },
+   {
+    "slot": "deadline",
+    "status": "missing"
+   },
+   {
+    "slot": "platforms",
+    "status": "missing"
+   }
+  ],
+  "split": "tune",
+  "labelled_by": "Claude (AI draft). Not yet reviewed by a human."
+ },
+ {
+  "id": "g-006",
+  "synthetic": true,
+  "project_type": "branding",
+  "style": "dm",
+  "request_text": "logo for my coffee brand “Brew Lane”, 3 concepts, blue and white, png and svg. need by 5 Feb 2027. budget 8000 rupees",
+  "expected": [
+   {
+    "slot": "deliverable",
+    "status": "confirmed"
+   },
+   {
+    "slot": "concepts",
+    "status": "confirmed"
+   },
+   {
+    "slot": "colours",
+    "status": "confirmed"
+   },
+   {
+    "slot": "files",
+    "status": "confirmed"
+   },
+   {
+    "slot": "deadline",
+    "status": "confirmed"
+   },
+   {
+    "slot": "budget",
+    "status": "confirmed"
+   },
+   {
+    "slot": "acceptance",
+    "status": "missing"
+   },
+   {
+    "slot": "usage",
+    "status": "missing"
+   }
+  ],
+  "split": "tune",
+  "labelled_by": "Claude (AI draft). Not yet reviewed by a human."
+ },
+ {
+  "id": "g-007",
+  "synthetic": true,
+  "project_type": "branding",
+  "style": "formal",
+  "request_text": "We require a professional brand identity, including logo and visiting cards. Timeline: soon. Price should be reasonable.",
+  "expected": [
+   {
+    "slot": "deliverable",
+    "status": "confirmed"
+   },
+   {
+    "slot": "visual_style",
+    "status": "unclear"
+   },
+   {
+    "slot": "deadline",
+    "status": "unclear"
+   },
+   {
+    "slot": "budget",
+    "status": "unclear"
+   },
+   {
+    "slot": "concepts",
+    "status": "missing"
+   },
+   {
+    "slot": "files",
+    "status": "missing"
+   }
+  ],
+  "split": "tune",
+  "labelled_by": "Claude (AI draft). Not yet reviewed by a human."
+ },
+ {
+  "id": "g-008",
+  "synthetic": true,
+  "project_type": "video",
+  "style": "dm",
+  "request_text": "need a 30 seconds reel for instagram about our new shoes, vertical, i will send footage. upbeat music. by next week",
+  "expected": [
+   {
+    "slot": "deliverable",
+    "status": "confirmed"
+   },
+   {
+    "slot": "length",
+    "status": "confirmed"
+   },
+   {
+    "slot": "format",
+    "status": "confirmed"
+   },
+   {
+    "slot": "footage",
+    "status": "confirmed"
+   },
+   {
+    "slot": "deadline",
+    "status": "unclear"
+   },
+   {
+    "slot": "budget",
+    "status": "missing"
+   },
+   {
+    "slot": "script",
+    "status": "missing"
+   }
+  ],
+  "split": "tune",
+  "labelled_by": "Claude (AI draft). Not yet reviewed by a human."
+ },
+ {
+  "id": "g-009",
+  "synthetic": true,
+  "project_type": "content",
+  "style": "email",
+  "request_text": "Looking for 4 blog posts of about 800 words each on personal finance for beginners. Friendly tone. SEO friendly. First draft by 20 January 2027, budget around 6000 per post.",
+  "expected": [
+   {
+    "slot": "deliverable",
+    "status": "confirmed"
+   },
+   {
+    "slot": "quantity",
+    "status": "confirmed"
+   },
+   {
+    "slot": "word_count",
+    "status": "unclear"
+   },
+   {
+    "slot": "tone",
+    "status": "confirmed"
+   },
+   {
+    "slot": "topic",
+    "status": "confirmed"
+   },
+   {
+    "slot": "deadline",
+    "status": "confirmed"
+   },
+   {
+    "slot": "budget",
+    "status": "unclear"
+   },
+   {
+    "slot": "seo",
+    "status": "unclear"
+   }
+  ],
+  "split": "holdout",
+  "labelled_by": "Claude (AI draft). Not yet reviewed by a human."
+ },
+ {
+  "id": "g-010",
+  "synthetic": true,
+  "project_type": "automation",
+  "style": "formal",
+  "request_text": "Automate our weekly sales report: read the Excel files from the shared drive, merge them and email a summary every Monday. Roughly 500 rows. Do it cheaply and make it reliable.",
+  "expected": [
+   {
+    "slot": "deliverable",
+    "status": "confirmed"
+   },
+   {
+    "slot": "input",
+    "status": "confirmed"
+   },
+   {
+    "slot": "frequency",
+    "status": "confirmed"
+   },
+   {
+    "slot": "volume",
+    "status": "unclear"
+   },
+   {
+    "slot": "budget",
+    "status": "unclear"
+   },
+   {
+    "slot": "acceptance",
+    "status": "unclear"
+   },
+   {
+    "slot": "deadline",
+    "status": "missing"
+   },
+   {
+    "slot": "output",
+    "status": "confirmed"
+   }
+  ],
+  "split": "holdout",
+  "labelled_by": "Claude (AI draft). Not yet reviewed by a human."
+ },
+ {
+  "id": "g-011",
+  "synthetic": true,
+  "project_type": "generic",
+  "style": "very-short",
+  "request_text": "something for my school fest, 🎉 you know the usual stuff",
+  "expected": [
+   {
+    "slot": "deliverable",
+    "status": "unclear"
+   },
+   {
+    "slot": "scope",
+    "status": "unclear"
+   },
+   {
+    "slot": "deadline",
+    "status": "missing"
+   },
+   {
+    "slot": "budget",
+    "status": "missing"
+   }
+  ],
+  "split": "holdout",
+  "labelled_by": "Claude (AI draft). Not yet reviewed by a human."
+ },
+ {
+  "id": "g-012",
+  "synthetic": true,
+  "project_type": "website",
+  "style": "dm",
+  "request_text": "3 pages: home, menu, contact. We’ll send text and photos by 10 Jan 2027. Budget INR 25000. Final approval by my partner Ravi. Domain already bought.",
+  "expected": [
+   {
+    "slot": "pages",
+    "status": "confirmed"
+   },
+   {
+    "slot": "client_provides",
+    "status": "confirmed"
+   },
+   {
+    "slot": "budget",
+    "status": "confirmed"
+   },
+   {
+    "slot": "approver",
+    "status": "confirmed"
+   },
+   {
+    "slot": "domain_hosting",
+    "status": "confirmed"
+   },
+   {
+    "slot": "deadline",
+    "status": "missing"
+   },
+   {
+    "slot": "deliverable",
+    "status": "missing"
+   }
+  ],
+  "split": "holdout",
+  "labelled_by": "Claude (AI draft). Not yet reviewed by a human."
+ }
+]

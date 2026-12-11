@@ -1,0 +1,143 @@
+{
+ "id": "automation",
+ "name": "Automation / data",
+ "detectKeywords": [
+  "automation",
+  "automate",
+  "script",
+  "scraper",
+  "bot",
+  "spreadsheet",
+  "excel",
+  "google sheets",
+  "data",
+  "dashboard",
+  "workflow",
+  "zapier",
+  "api",
+  "integration",
+  "report"
+ ],
+ "slots": [
+  {
+   "slot": "client_business",
+   "label": "Client",
+   "priority": 2,
+   "question": "What is the business or organisation, and who are its customers?",
+   "patterns": [
+    "\\b(?:we|i)\\s+(?:run|own|manage|started|founded|operate)\\s+(?:a|an|the)?\\s*[^.!?\\n,]{3,60}?(?=\\s+(?:and|but|so|because|that|who)\\b|[,.!?\\n]|$)",
+    "\\bour\\s+(?:cafe|café|shop|store|company|startup|business|restaurant|clinic|studio|agency|firm|brand|school|ngo)\\b[^.!?\\n]{0,40}"
+   ]
+  },
+  {
+   "slot": "deliverable",
+   "label": "Deliverable",
+   "priority": 1,
+   "question": "What exactly should we build: a script, a dashboard, a report, a bot?",
+   "patterns": [
+    "\\b(?:script|scraper|bot|dashboard|workflow|automation|report|spreadsheet|integration)\\b"
+   ],
+   "deliverable": true
+  },
+  {
+   "slot": "input",
+   "label": "Input data",
+   "priority": 1,
+   "question": "Where does the data come from, and in what format?",
+   "patterns": [
+    "\\b(?:excel|csv|google sheets?|pdf|database|api|website|emails?)\\b"
+   ]
+  },
+  {
+   "slot": "output",
+   "label": "Output",
+   "priority": 1,
+   "question": "What should the result look like and where should it go?",
+   "patterns": [
+    "\\b(?:send|export|save|email|post|upload)\\s+(?:it\\s+|them\\s+|the\\s+\\w+\\s+)?(?:to|as|in)\\s+[^.!?\\n]{3,40}"
+   ]
+  },
+  {
+   "slot": "frequency",
+   "label": "How often",
+   "priority": 1,
+   "question": "How often should it run (once, daily, weekly, on demand)?",
+   "patterns": [
+    "\\b(?:daily|weekly|monthly|hourly|every\\s+\\w+|once|on demand)\\b"
+   ]
+  },
+  {
+   "slot": "volume",
+   "label": "Volume",
+   "priority": 2,
+   "question": "Roughly how many rows, files or records will it handle?",
+   "patterns": [
+    "\\b\\d[\\d,]*\\s*(?:rows?|records?|files?|entries|orders|emails?)\\b"
+   ]
+  },
+  {
+   "slot": "access",
+   "label": "Access",
+   "priority": 1,
+   "question": "What accounts, logins or permissions will you give us?",
+   "kinds": [
+    "responsibility"
+   ]
+  },
+  {
+   "slot": "edge_cases",
+   "label": "Errors and odd cases",
+   "priority": 2,
+   "question": "What should happen when something is missing or goes wrong?",
+   "patterns": [
+    "\\b(?:if (?:it|there|something)|when (?:it|there)) (?:fails?|breaks?|is missing|errors?)\\b[^.!?\\n]{0,40}"
+   ]
+  },
+  {
+   "slot": "tools",
+   "label": "Tools involved",
+   "priority": 2,
+   "question": "Which tools or systems must it work with?",
+   "patterns": [
+    "\\b(?:excel|google sheets?|zapier|slack|whatsapp|tally|notion|airtable|salesforce)\\b"
+   ]
+  },
+  {
+   "slot": "deadline",
+   "label": "Deadline",
+   "priority": 1,
+   "question": "By what date must it be working?",
+   "kinds": [
+    "date",
+    "duration"
+   ]
+  },
+  {
+   "slot": "budget",
+   "label": "Budget",
+   "priority": 1,
+   "question": "What is the budget for this project, as a firm number or range?",
+   "kinds": [
+    "money"
+   ]
+  },
+  {
+   "slot": "acceptance",
+   "label": "Definition of done",
+   "priority": 1,
+   "question": "How will we both know it works and is accepted?",
+   "patterns": [
+    "\\b(?:approved? by|sign(?:ed)? off|acceptance|definition of done|done when|final approval)\\b[^.!?\\n]{0,50}"
+   ]
+  },
+  {
+   "slot": "maintenance",
+   "label": "Support after delivery",
+   "priority": 3,
+   "question": "Who looks after it after delivery?",
+   "patterns": [
+    "\\b(?:maintenance|support after|after (?:delivery|launch))\\b[^.!?\\n]{0,40}"
+   ]
+  }
+ ]
+}

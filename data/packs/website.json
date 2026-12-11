@@ -1,0 +1,162 @@
+{
+ "id": "website",
+ "name": "Website",
+ "detectKeywords": [
+  "website",
+  "web site",
+  "webpage",
+  "web page",
+  "landing page",
+  "homepage",
+  "online store",
+  "ecommerce",
+  "e-commerce",
+  "domain",
+  "hosting",
+  "wordpress",
+  "shopify",
+  "site",
+  "erp",
+  "portal",
+  "web portal",
+  "school website",
+  "college website",
+  "cms"
+ ],
+ "slots": [
+  {
+   "slot": "client_business",
+   "label": "Client",
+   "priority": 2,
+   "question": "What is the business or organisation, and who are its customers?",
+   "patterns": [
+    "\\b(?:we|i)\\s+(?:run|own|manage|started|founded|operate)\\s+(?:a|an|the)?\\s*[^.!?\\n,]{3,60}?(?=\\s+(?:and|but|so|because|that|who)\\b|[,.!?\\n]|$)",
+    "\\bour\\s+(?:cafe|café|shop|store|company|startup|business|restaurant|clinic|studio|agency|firm|brand|school|ngo)\\b[^.!?\\n]{0,40}"
+   ]
+  },
+  {
+   "slot": "deliverable",
+   "label": "Deliverable",
+   "priority": 1,
+   "question": "What exactly should we deliver: a new site, a redesign, an online store, something else?",
+   "patterns": [
+    "\\b(?:web ?site|web app|online store|landing page|webpage|e-?commerce (?:site|store))\\b"
+   ],
+   "deliverable": true
+  },
+  {
+   "slot": "pages",
+   "label": "Pages",
+   "priority": 1,
+   "question": "Which pages should the site have (for example Home, About, Menu, Contact)?",
+   "patterns": [
+    "\\b(?:a|an|the|our)?\\s*(?:home|about|contact|menu|gallery|blog|pricing|services|portfolio|faq|shop|booking|landing|team|testimonials)\\s+pages?\\b",
+    "\\b(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten)[- ]pages?\\b",
+    "\\b(?:about|contact) us\\s+pages?\\b",
+    "\\b(?:put|add|show|display|include)\\s+(?:our|the|a)\\s+(?:menu|gallery|price list)(?:\\s+on it)?\\b"
+   ],
+   "deliverable": true
+  },
+  {
+   "slot": "features",
+   "label": "Features",
+   "priority": 1,
+   "question": "What should visitors be able to do on the site (for example book, buy, contact, sign up)?",
+   "patterns": [
+    "\\ba way to [a-z ]{3,40}",
+    "\\b(?:online )?(?:booking|reservations?|checkout|shopping cart|contact form|newsletter signup|login|sign[- ]?up|payments?|search|blog|live chat)\\b"
+   ],
+   "deliverable": true
+  },
+  {
+   "slot": "client_provides",
+   "label": "Client provides",
+   "priority": 1,
+   "question": "Who will supply the text, photos, logo and other content, and by when?",
+   "kinds": [
+    "responsibility"
+   ]
+  },
+  {
+   "slot": "visual_style",
+   "label": "Visual style",
+   "priority": 2,
+   "question": "How should it look? Please share two or three examples you like.",
+   "patterns": [
+    "\\bbrand (?:colou?rs?|guidelines)\\b[^.!?\\n]{0,30}",
+    "\\b(?:dark mode|light theme|dark theme)\\b"
+   ]
+  },
+  {
+   "slot": "references",
+   "label": "Reference examples",
+   "priority": 3,
+   "question": "Can you share two or three examples you like?"
+  },
+  {
+   "slot": "domain_hosting",
+   "label": "Domain and hosting",
+   "priority": 3,
+   "question": "Do you already have a domain name and hosting, or should we arrange them?",
+   "patterns": [
+    "\\b(?:domain|hosting|host)\\b[^.!?\\n]{0,40}"
+   ]
+  },
+  {
+   "slot": "deadline",
+   "label": "Deadline",
+   "priority": 1,
+   "question": "By what date must the site be live?",
+   "kinds": [
+    "date",
+    "duration"
+   ]
+  },
+  {
+   "slot": "budget",
+   "label": "Budget",
+   "priority": 1,
+   "question": "What is the budget for this project, as a firm number or range?",
+   "kinds": [
+    "money"
+   ]
+  },
+  {
+   "slot": "acceptance",
+   "label": "Definition of done",
+   "priority": 1,
+   "question": "How will we both know the work is finished and approved?",
+   "patterns": [
+    "\\b(?:approved? by|sign(?:ed)? off|acceptance|definition of done|done when|final approval)\\b[^.!?\\n]{0,50}"
+   ]
+  },
+  {
+   "slot": "updates",
+   "label": "Changes after launch",
+   "priority": 3,
+   "question": "Who will update the site after launch, and do you need ongoing support?",
+   "patterns": [
+    "\\b(?:maintenance|updates? (?:after|later)|support after|after launch)\\b[^.!?\\n]{0,40}"
+   ]
+  },
+  {
+   "slot": "approver",
+   "label": "Final approver",
+   "priority": 2,
+   "question": "Who gives the final yes on the result?",
+   "patterns": [
+    "\\b(?:my|our) (?:boss|partner|manager|team|board|director|co-?founder)\\b[^.!?\\n]{0,40}\\b(?:approve|decide|sign|review)\\w*"
+   ]
+  },
+  {
+   "slot": "languages",
+   "label": "Languages",
+   "priority": 3,
+   "question": "Which languages should the site be in?",
+   "patterns": [
+    "\\b(?:bilingual|multilingual)\\b",
+    "\\bin (?:hindi|telugu|tamil|urdu|arabic|french|spanish|english)\\b"
+   ]
+  }
+ ]
+}

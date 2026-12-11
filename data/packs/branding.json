@@ -1,0 +1,145 @@
+{
+ "id": "branding",
+ "name": "Logo / branding",
+ "detectKeywords": [
+  "logo",
+  "branding",
+  "brand identity",
+  "brand kit",
+  "rebrand",
+  "visiting card",
+  "business card",
+  "wordmark",
+  "brand guidelines",
+  "brand"
+ ],
+ "slots": [
+  {
+   "slot": "client_business",
+   "label": "Client",
+   "priority": 2,
+   "question": "What is the business or organisation, and who are its customers?",
+   "patterns": [
+    "\\b(?:we|i)\\s+(?:run|own|manage|started|founded|operate)\\s+(?:a|an|the)?\\s*[^.!?\\n,]{3,60}?(?=\\s+(?:and|but|so|because|that|who)\\b|[,.!?\\n]|$)",
+    "\\bour\\s+(?:cafe|café|shop|store|company|startup|business|restaurant|clinic|studio|agency|firm|brand|school|ngo)\\b[^.!?\\n]{0,40}"
+   ]
+  },
+  {
+   "slot": "deliverable",
+   "label": "Deliverable",
+   "priority": 1,
+   "question": "What exactly should we deliver: logo only, full brand kit, cards, social media kit?",
+   "patterns": [
+    "\\b(?:logo|brand kit|brand identity|visiting cards?|business cards?|letterhead|wordmark)\\b"
+   ],
+   "deliverable": true
+  },
+  {
+   "slot": "files",
+   "label": "Files and formats",
+   "priority": 2,
+   "question": "Which file formats do you need (for example PNG, SVG, PDF)?",
+   "patterns": [
+    "\\b(?:png|svg|pdf|ai|eps|jpe?g)\\b"
+   ]
+  },
+  {
+   "slot": "concepts",
+   "label": "Number of concepts",
+   "priority": 1,
+   "question": "How many design options should we show you first?",
+   "patterns": [
+    "\\b(?:\\d+|one|two|three|four|five)\\s+(?:concepts?|options|designs?|versions?|directions?)\\b"
+   ]
+  },
+  {
+   "slot": "revisions",
+   "label": "Revision rounds",
+   "priority": 2,
+   "question": "How many rounds of changes are included?",
+   "patterns": [
+    "\\b(?:\\d+|one|two|three|four|five|unlimited)\\s+(?:rounds?\\s+of\\s+)?(?:revisions?|changes|edits|rounds)\\b"
+   ]
+  },
+  {
+   "slot": "visual_style",
+   "label": "Visual style",
+   "priority": 2,
+   "question": "How should it look? Please share two or three examples you like.",
+   "patterns": [
+    "\\bbrand (?:colou?rs?|guidelines)\\b[^.!?\\n]{0,30}",
+    "\\b(?:dark mode|light theme|dark theme)\\b"
+   ]
+  },
+  {
+   "slot": "colours",
+   "label": "Colours",
+   "priority": 2,
+   "question": "Are there colours you want or want to avoid?",
+   "patterns": [
+    "\\b(?:red|blue|green|black|white|orange|yellow|teal|brown|grey|gray|gold|pink)\\b(?:\\s+(?:and|&)\\s+(?:red|blue|green|black|white|orange|yellow|teal|brown|grey|gray|gold|pink))?"
+   ]
+  },
+  {
+   "slot": "references",
+   "label": "Reference examples",
+   "priority": 3,
+   "question": "Can you share two or three examples you like?"
+  },
+  {
+   "slot": "usage",
+   "label": "Where it will be used",
+   "priority": 2,
+   "question": "Where will the logo appear (signboard, website, packaging, social media)?",
+   "patterns": [
+    "\\b(?:signboard|packaging|website|social media|print|merch|t-?shirts?|stationery)\\b"
+   ]
+  },
+  {
+   "slot": "client_provides",
+   "label": "Client provides",
+   "priority": 1,
+   "question": "Who will supply the name, tagline, old logo or other material, and by when?",
+   "kinds": [
+    "responsibility"
+   ]
+  },
+  {
+   "slot": "deadline",
+   "label": "Deadline",
+   "priority": 1,
+   "question": "By what date do you need the final files?",
+   "kinds": [
+    "date",
+    "duration"
+   ]
+  },
+  {
+   "slot": "budget",
+   "label": "Budget",
+   "priority": 1,
+   "question": "What is the budget for this project, as a firm number or range?",
+   "kinds": [
+    "money"
+   ]
+  },
+  {
+   "slot": "acceptance",
+   "label": "Definition of done",
+   "priority": 1,
+   "question": "How will we both know the work is finished and approved?",
+   "patterns": [
+    "\\b(?:approved? by|sign(?:ed)? off|acceptance|definition of done|done when|final approval)\\b[^.!?\\n]{0,50}"
+   ]
+  },
+  {
+   "slot": "ownership",
+   "label": "Rights",
+   "priority": 3,
+   "question": "Should you own the final design and source files?",
+   "patterns": [
+    "\\b(?:copyright|ownership|source files?|rights)\\b[^.!?\\n]{0,30}"
+   ]
+  }
+ ]
+}

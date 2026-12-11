@@ -1,0 +1,116 @@
+{
+ "id": "generic",
+ "name": "General project",
+ "detectKeywords": [],
+ "slots": [
+  {
+   "slot": "client_business",
+   "label": "Client",
+   "priority": 2,
+   "question": "What is the business or organisation, and who are its customers?",
+   "patterns": [
+    "\\b(?:we|i)\\s+(?:run|own|manage|started|founded|operate)\\s+(?:a|an|the)?\\s*[^.!?\\n,]{3,60}?(?=\\s+(?:and|but|so|because|that|who)\\b|[,.!?\\n]|$)",
+    "\\bour\\s+(?:cafe|café|shop|store|company|startup|business|restaurant|clinic|studio|agency|firm|brand|school|ngo)\\b[^.!?\\n]{0,40}"
+   ]
+  },
+  {
+   "slot": "deliverable",
+   "label": "Deliverable",
+   "priority": 1,
+   "question": "What exactly should we deliver?",
+   "patterns": [
+    "\\b(?:need|want|looking for)\\s+(?:a|an|the|some)\\s+[^.!?\\n]{3,50}"
+   ],
+   "deliverable": true
+  },
+  {
+   "slot": "goal",
+   "label": "Goal",
+   "priority": 1,
+   "question": "What should this achieve for you?",
+   "patterns": [
+    "\\b(?:so that|in order to|goal is|to help)\\s+[^.!?\\n]{3,60}"
+   ]
+  },
+  {
+   "slot": "audience",
+   "label": "Audience",
+   "priority": 2,
+   "question": "Who is this for?",
+   "patterns": [
+    "\\bfor\\s+(?:our\\s+)?(?:customers|students|clients|members|users|staff)\\b"
+   ]
+  },
+  {
+   "slot": "scope",
+   "label": "What is included",
+   "priority": 1,
+   "question": "What is included, and what is not?",
+   "patterns": [
+    "\\b(?:including|not including|except|only)\\s+[^.!?\\n]{3,50}"
+   ],
+   "deliverable": true
+  },
+  {
+   "slot": "client_provides",
+   "label": "Client provides",
+   "priority": 1,
+   "question": "What will you provide, and by when?",
+   "kinds": [
+    "responsibility"
+   ]
+  },
+  {
+   "slot": "deadline",
+   "label": "Deadline",
+   "priority": 1,
+   "question": "By what date must it be finished?",
+   "kinds": [
+    "date",
+    "duration"
+   ]
+  },
+  {
+   "slot": "budget",
+   "label": "Budget",
+   "priority": 1,
+   "question": "What is the budget for this project, as a firm number or range?",
+   "kinds": [
+    "money"
+   ]
+  },
+  {
+   "slot": "acceptance",
+   "label": "Definition of done",
+   "priority": 1,
+   "question": "How will we both know the work is finished and approved?",
+   "patterns": [
+    "\\b(?:approved? by|sign(?:ed)? off|acceptance|definition of done|done when|final approval)\\b[^.!?\\n]{0,50}"
+   ]
+  },
+  {
+   "slot": "approver",
+   "label": "Final approver",
+   "priority": 2,
+   "question": "Who gives the final yes on the result?",
+   "patterns": [
+    "\\b(?:my|our) (?:boss|partner|manager|team|board|director|co-?founder)\\b[^.!?\\n]{0,40}\\b(?:approve|decide|sign|review)\\w*"
+   ]
+  },
+  {
+   "slot": "revisions",
+   "label": "Revision rounds",
+   "priority": 2,
+   "question": "How many rounds of changes are included?",
+   "patterns": [
+    "\\b(?:\\d+|one|two|three|four|five|unlimited)\\s+(?:rounds?\\s+of\\s+)?(?:revisions?|changes|edits|rounds)\\b"
+   ]
+  },
+  {
+   "slot": "references",
+   "label": "Reference examples",
+   "priority": 3,
+   "question": "Can you share two or three examples you like?"
+  }
+ ]
+}

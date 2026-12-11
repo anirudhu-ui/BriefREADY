@@ -1,0 +1,241 @@
+"use client";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { AnalyzeResponse, ChecklistEntry, Item, Status } from "@/lib/engine";
+import { briefToText, buildView, questionsToText } from "@/lib/engine/derive";
+import { changeStatus, setValue } from "@/lib/engine/edit";
+import { PACKS } from "@/data";
+import { MAX_INPUT_CHARS } from "@/lib/config";
+import { SAMPLE_REQUEST } from "@/lib/sample";
+import { HighlightedText } from "@/components/HighlightedText";
+import { ReviewBoard } from "@/components/ReviewBoard";
+import { BriefEditor, ChecklistEditor, QuestionList, ReadinessBar } from "@/components/BriefPane";
+import { StatusIcon, tagOf } from "@/components/Status";
+
+type Phase = "input" | "loading" | "result";
+type Tab = "review" | "brief" | "questions";
+
+const ERRORS: Record<string, string> = {
+  rate_limited: "Too many requests, try again in a minute.",
+  too_long: `That is longer than ${MAX_INPUT_CHARS.toLocaleString()} characters. Shorten it and try again.`,
+  empty: "Paste a request first.",
+};
+
+export default function Home() {
+  const [phase, setPhase] = useState<Phase>("input");
+  const [text, setText] = useState("");
+  const [analysed, setAnalysed] = useState(""); // the exact text the offsets refer to
+  const [error, setError] = useState<string | null>(null);
+  const [data, setData] = useState<AnalyzeResponse | null>(null);
+  const [items, setItems] = useState<Item[]>([]);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [tab, setTab] = useState<Tab>("review");
+  const [origOpen, setOrigOpen] = useState(true);
+  const [announce, setAnnounce] = useState("");
+  const [removed, setRemoved] = useState<Set<string>>(new Set());
+  const [checked, setChecked] = useState<Set<string>>(new Set());
+  const [extras, setExtras] = useState<ChecklistEntry[]>([]);
+  const [dark, setDark] = useState<boolean | null>(null); // null = follow the system
+
+  useEffect(() => {
+    if (dark !== null) document.documentElement.dataset.theme = dark ? "dark" : "light";
+  }, [dark]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSelected(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const pack = useMemo(() => PACKS.find((p) => p.id === data?.pack) ?? PACKS[PACKS.length - 1], [data]);
+  const view = useMemo(() => buildView(items, pack), [items, pack]);
+  const tags = useMemo(() => new Map(items.map((it, i) => [it.id, tagOf(i, it.status)])), [items]);
+  const checklist = useMemo(() => [...view.checklist.filter((c) => !removed.has(c.id)), ...extras], [view.checklist, removed, extras]);
+
+  const analyse = useCallback(async (input: string) => {
+    if (!input.trim()) return setError(ERRORS.empty);
+    if (input.length > MAX_INPUT_CHARS) return setError(ERRORS.too_long);
+    setError(null);
+    setPhase("loading");
+    setAnnounce("Analysing");
+    try {
+      const res = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: input }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(ERRORS[body.error as string] ?? "Something went wrong on our side. Your text is kept: try again.");
+        setPhase("input");
+        setAnnounce("Analysis failed");
+        return;
+      }
+      const r = body as AnalyzeResponse;
+      setData(r);
+      setItems(r.items);
+      setAnalysed(input);
+      setSelected(null);
+      setRemoved(new Set());
+      setChecked(new Set());
+      setExtras([]);
+      setTab("review");
+      setPhase("result");
+      const c = (s: Status) => r.items.filter((i) => i.status === s).length;
+      setAnnounce(`Analysis complete: ${c("confirmed")} confirmed, ${c("unclear")} unclear, ${c("missing")} missing.`);
+    } catch {
+      setError("Could not reach the server. Your text is kept: check your connection and try again.");
+      setPhase("input");
+    }
+  }, []);
+
+  const select = useCallback((id: string) => {
+    setSelected(id);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const opts: ScrollIntoViewOptions = { block: "nearest", behavior: reduce ? "auto" : "smooth" };
+    document.getElementById(`card-${id}`)?.scrollIntoView(opts);
+    document.getElementById(`mark-${id}`)?.scrollIntoView(opts);
+  }, []);
+
+  const onBriefEdit = (slot: string, v: string) => {
+    const it = items.find((i) => i.slot === slot);
+    if (it) setItems((cur) => setValue(cur, it.id, v));
+  };
+
+  const reset = () => {
+    setPhase("input");
+    setData(null);
+    setItems([]);
+    setError(null);
+  };
+
+  const showResult = phase !== "input";
+  const toggleTheme = () => setDark((d) => !(d ?? window.matchMedia("(prefers-color-scheme: dark)").matches));
+
+  return (
+    <div className="min-h-screen pb-20">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-sheet focus:p-2">Skip to content</a>
+      <header className="flex items-center justify-between gap-3 border-b border-rule px-4 py-3 sm:px-6">
+        <div className="flex items-baseline gap-3">
+          <span className="serif text-2xl font-semibold tracking-tight">
+            BriefReady
+          </span>
+          <span className="hidden text-sm text-ink-soft sm:inline">a margin-note review of a client request</span>
+        </div>
+        <div className="flex items-center gap-2">
+          {showResult && <button type="button" className="btn-ghost" onClick={reset}>New request</button>}
+          <button type="button" className="btn-ghost" onClick={toggleTheme}>Switch theme</button>
+        </div>
+      </header>
+
+      <div role="status" aria-live="polite" className="sr-only">{announce}</div>
+
+      <main id="main" className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6">
+        {!showResult && (
+          <section className="mx-auto max-w-3xl" aria-labelledby="paste-h">
+            <h1 id="paste-h" className="serif text-4xl font-medium leading-tight sm:text-5xl">
+              Paste the request.<br />See what the client actually said.
+            </h1>
+            <p className="mt-3 text-lg text-ink-soft">No assumption is ever presented as a fact.</p>
+            <label htmlFor="paste" className="tag mt-8 block text-ink-soft">Client request</label>
+            <textarea
+              id="paste"
+              className="original mt-1 min-h-56 w-full rounded-[3px] border border-rule bg-sheet p-4"
+              placeholder="Paste a client's message here: WhatsApp, email, or a voice-note transcript."
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              aria-describedby="paste-note paste-count"
+            />
+            <div className="mt-1 flex justify-between text-sm text-ink-soft">
+              <p id="paste-note">Emails and phone numbers are masked before analysis. Text is processed by an AI service. Nothing is stored.</p>
+              <p id="paste-count" className={text.length > MAX_INPUT_CHARS ? "st-missing font-semibold" : ""}>{text.length.toLocaleString()} / {MAX_INPUT_CHARS.toLocaleString()}</p>
+            </div>
+            {error && <p role="alert" className="mt-3 border border-dotted border-missing p-3 st-missing">{error}</p>}
+            <div className="mt-4 flex flex-wrap gap-3">
+              <button type="button" id="analyse" className="btn" disabled={!text.trim()} onClick={() => analyse(text)}>Analyse</button>
+              <button type="button" id="sample" className="btn-ghost" onClick={() => { setText(SAMPLE_REQUEST); setError(null); }}>Try sample</button>
+            </div>
+            <ul className="mt-10 grid gap-4 border-t border-rule pt-6 sm:grid-cols-3" aria-label="How points are marked">
+              {(["confirmed", "unclear", "missing"] as Status[]).map((s) => (
+                <li key={s} className={`note note-${s}`}>
+                  <span className={`tag inline-flex items-center gap-1 st-${s}`}><StatusIcon status={s} />{s.toUpperCase()}</span>
+                  <p className="mt-1 text-sm text-ink-soft">
+                    {s === "confirmed" ? "The client said it clearly. Quoted word for word." : s === "unclear" ? "The client said something vague, hedged or approximate." : "The client never mentioned it. We ask."}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {showResult && (
+          <div className="settle">
+            {data?.mode === "basic" && phase === "result" && (
+              <p className="mb-4 border border-rule bg-sheet p-3 text-sm" role="note">
+                <span className="tag text-accent">Basic mode </span>AI is unavailable, so this review uses rules only. Results may miss details.
+              </p>
+            )}
+            <nav className="mb-4 flex gap-2 min-[1200px]:hidden" aria-label="Sections">
+              {([["review", "Review", "min-[900px]:hidden"], ["brief", "Brief", ""], ["questions", "Questions", ""]] as [Tab, string, string][]).map(([k, l, c]) => (
+                <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={`${c} min-h-11 flex-1 rounded-[3px] border px-3 font-semibold ${tab === k ? "border-accent bg-accent text-[var(--on-accent)]" : "border-rule bg-sheet"}`}>{l}</button>
+              ))}
+            </nav>
+
+            <div className="grid gap-6 min-[900px]:grid-cols-2 min-[1200px]:grid-cols-[1fr_1.1fr_1.2fr]">
+              <section aria-labelledby="orig-h" className={`${tab === "review" ? "block" : "hidden"} min-[900px]:block`}>
+                <div className="flex items-center justify-between">
+                  <h2 id="orig-h" className="tag text-ink-soft">Original request</h2>
+                  <button type="button" className="link min-h-11 text-sm min-[900px]:hidden" aria-expanded={origOpen} onClick={() => setOrigOpen((o) => !o)}>{origOpen ? "Collapse" : "Expand"}</button>
+                </div>
+                <div className={`${origOpen ? "block" : "hidden"} min-[900px]:block min-[900px]:sticky min-[900px]:top-4 note mt-1 max-h-[calc(100vh-8rem)] overflow-auto`}>
+                  {phase === "loading" ? <div className="original">{text}</div> : <HighlightedText text={analysed} items={items} tags={tags} selected={selected} onSelect={select} />}
+                </div>
+              </section>
+
+              <div className={`${tab === "review" ? "block" : "hidden"} min-[900px]:block`}>
+                {phase === "loading" ? <Skeleton /> : (
+                  <>
+                    {items.every((i) => i.status === "missing") && <p className="mb-3 serif">We couldn’t find specific details. Here are the questions to start with.</p>}
+                    <ReviewBoard items={items} tags={tags} selected={selected} onSelect={select} onStatus={(id, s) => setItems((c) => changeStatus(c, id, s))} onValue={(id, v) => setItems((c) => setValue(c, id, v))} />
+                  </>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-8 min-[900px]:col-span-2 min-[1200px]:col-span-1">
+                <div className={`${tab === "brief" ? "block" : tab === "review" ? "hidden min-[900px]:block" : "hidden"} min-[1200px]:block`}>
+                  {phase === "loading" ? <Skeleton /> : (
+                    <>
+                      <BriefEditor rows={view.brief} text={briefToText(view.brief, data?.packName ?? "")} onEdit={onBriefEdit} />
+                      <ChecklistEditor
+                        entries={checklist}
+                        checked={checked}
+                        onToggle={(id) => setChecked((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; })}
+                        onRemove={(id) => {
+                          if (extras.some((e) => e.id === id)) setExtras((x) => x.filter((e) => e.id !== id));
+                          else setRemoved((s) => new Set(s).add(id));
+                        }}
+                        onAdd={(t) => setExtras((x) => [...x, { id: `extra:${Date.now()}`, text: t, kind: "deliver" }])}
+                      />
+                    </>
+                  )}
+                </div>
+                <div className={`${tab === "questions" ? "block" : "hidden"} min-[1200px]:block`}>
+                  {phase === "loading" ? <Skeleton /> : <QuestionList questions={view.questions} text={questionsToText(view.questions)} />}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
+
+      {phase === "result" && (
+        <footer className="fixed inset-x-0 bottom-0 border-t border-rule bg-sheet px-4 py-3 sm:px-6">
+          <ReadinessBar r={view.readiness} />
+        </footer>
+      )}
+    </div>
+  );
+}
+
+function Skeleton() {
+  return (
+    <div className="flex flex-col gap-3" aria-hidden="true">
+      <p className="serif">Reading your request…</p>
+      {[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-24" />)}
+    </div>
+  );
+}

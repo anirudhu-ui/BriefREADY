@@ -1,0 +1,252 @@
+[
+ {
+  "id": "modern",
+  "kind": "vague",
+  "terms": [
+   "modern",
+   "contemporary",
+   "sleek",
+   "trendy",
+   "stylish",
+   "fresh look"
+  ],
+  "slot": "visual_style",
+  "why": "\"Modern\" means different things to different people.",
+  "question": "What does \"{quote}\" look like to you? Please share two or three sites you like."
+ },
+ {
+  "id": "simple",
+  "kind": "vague",
+  "terms": [
+   "simple",
+   "clean",
+   "minimal",
+   "minimalist",
+   "basic"
+  ],
+  "slot": "visual_style",
+  "why": "\"Simple\" can mean few pages, few colours or few features.",
+  "question": "When you say \"{quote}\", what should be left out?"
+ },
+ {
+  "id": "polish",
+  "kind": "vague",
+  "terms": [
+   "professional",
+   "premium",
+   "attractive",
+   "beautiful",
+   "nice looking",
+   "good looking",
+   "eye-catching",
+   "catchy",
+   "high quality",
+   "high-quality",
+   "classy"
+  ],
+  "slot": "visual_style",
+  "why": "Quality words cannot be checked against a finished design.",
+  "question": "What would make it feel \"{quote}\" to you? An example helps."
+ },
+ {
+  "id": "urgent",
+  "kind": "vague",
+  "terms": [
+   "quickly",
+   "asap",
+   "as soon as possible",
+   "soon",
+   "urgent",
+   "urgently",
+   "fast turnaround",
+   "rush",
+   "right away",
+   "immediately",
+   "by tomorrow",
+   "this week",
+   "very soon",
+   "in a hurry"
+  ],
+  "slot": "deadline",
+  "why": "No calendar date is given.",
+  "question": "You said \"{quote}\". By what date must it be finished?"
+ },
+ {
+  "id": "cheap",
+  "kind": "vague",
+  "terms": [
+   "cheap",
+   "affordable",
+   "low cost",
+   "low-cost",
+   "reasonable price",
+   "not too expensive",
+   "budget friendly",
+   "budget-friendly",
+   "inexpensive",
+   "not too much",
+   "not much",
+   "low budget",
+   "small budget",
+   "limited budget",
+   "tight budget"
+  ],
+  "slot": "budget",
+  "why": "No amount is given.",
+  "question": "You said \"{quote}\". What is the most you can spend?"
+ },
+ {
+  "id": "quantity",
+  "kind": "vague",
+  "terms": [
+   "a few",
+   "several",
+   "a couple of",
+   "a bunch of",
+   "lots of",
+   "a lot of",
+   "many",
+   "some more"
+  ],
+  "why": "The quantity is not a number.",
+  "question": "You said \"{quote}\". How many exactly?"
+ },
+ {
+  "id": "nonfunctional",
+  "kind": "vague",
+  "terms": [
+   "secure",
+   "scalable",
+   "robust",
+   "reliable",
+   "high performance",
+   "seo friendly",
+   "seo-friendly",
+   "user friendly",
+   "user-friendly",
+   "easy to use"
+  ],
+  "why": "Nobody can test this without a measurable target.",
+  "question": "How will we know it is \"{quote}\"? What should we check?"
+ },
+ {
+  "id": "etc",
+  "kind": "vague",
+  "terms": [
+   "etc",
+   "and so on",
+   "and stuff",
+   "stuff like",
+   "kind of",
+   "sort of",
+   "something like"
+  ],
+  "why": "The list is left open.",
+  "question": "You wrote \"{quote}\". What exactly is included?"
+ },
+ {
+  "id": "like-x",
+  "kind": "vague",
+  "pattern": "\\b(?:like|similar to|inspired by)\\s+(?!to\\b|a\\b|an\\b|the\\b|this\\b|that\\b|it\\b|my\\b|our\\b|you\\b|me\\b|us\\b)[\"“‘']?[a-z][\\w.]*[\"”’']?",
+  "slot": "references",
+  "why": "\"Like X\" does not say which parts of X to copy.",
+  "question": "You said \"{quote}\". Which parts do you like: layout, colours, features?"
+ },
+ {
+  "id": "context",
+  "kind": "vague",
+  "terms": [
+   "as we discussed",
+   "as discussed",
+   "as agreed",
+   "same as",
+   "last time",
+   "like before",
+   "the usual",
+   "as usual",
+   "you know what",
+   "you know the",
+   "the old one",
+   "like the old",
+   "the previous one",
+   "as per the call",
+   "on the call"
+  ],
+  "why": "Refers to context only the client has. It is not written in this message.",
+  "question": "You referred to \"{quote}\". Please write that out, because I cannot see it."
+ },
+ {
+  "id": "event-date",
+  "kind": "vague",
+  "terms": [
+   "before diwali",
+   "after diwali",
+   "before eid",
+   "after eid",
+   "before holi",
+   "after holi",
+   "before christmas",
+   "after christmas",
+   "before new year",
+   "after new year",
+   "after exams",
+   "before exams",
+   "after my exams",
+   "after the wedding",
+   "before the wedding",
+   "before the festival",
+   "before the season",
+   "before the launch"
+  ],
+  "slot": "deadline",
+  "why": "Tied to an event, not a calendar date.",
+  "question": "You said \"{quote}\". What exact date is that?"
+ },
+ {
+  "id": "later",
+  "kind": "vague",
+  "terms": [
+   "later",
+   "sometime",
+   "some time",
+   "at some point",
+   "eventually",
+   "once i am free",
+   "when i get time"
+  ],
+  "slot": "client_provides",
+  "why": "No date is given for when this will happen.",
+  "question": "You said \"{quote}\". By what date will you send it?"
+ },
+ {
+  "id": "hedge",
+  "kind": "hedge",
+  "terms": [
+   "maybe",
+   "perhaps",
+   "if possible",
+   "if it looks",
+   "not sure",
+   "i think",
+   "probably",
+   "or so",
+   "a bit more",
+   "might",
+   "could be",
+   "hopefully",
+   "if needed",
+   "if time permits",
+   "we'll see",
+   "if i like it",
+   "if i like",
+   "depending on",
+   "depends on",
+   "will increase",
+   "can increase",
+   "negotiable",
+   "flexible"
+  ],
+  "why": "Hedged wording: the client may not mean it firmly.",
+  "question": "You said \"{quote}\". Is that firm or optional?"
+ }
+]
