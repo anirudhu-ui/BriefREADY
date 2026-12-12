@@ -1,7 +1,8 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import type { AnalyzeResponse, ChecklistEntry, Item, Status } from "@/lib/engine";
-import { briefToText, buildView, questionsToText } from "@/lib/engine/derive";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import type { AnalyzeResponse, Change, ChecklistEntry, Item, Status } from "@/lib/engine";
+import { briefToMarkdown, briefToText, briefToWhatsApp, buildView, questionsToText } from "@/lib/engine/derive";
+import { applyAll, applyChange, compareFollowUp } from "@/lib/engine/followup";
 import { changeStatus, setValue } from "@/lib/engine/edit";
 import { PACKS } from "@/data";
 import { MAX_INPUT_CHARS } from "@/lib/config";
@@ -9,6 +10,11 @@ import { SAMPLE_REQUEST } from "@/lib/sample";
 import { HighlightedText } from "@/components/HighlightedText";
 import { ReviewBoard } from "@/components/ReviewBoard";
 import { BriefEditor, ChecklistEditor, QuestionList, ReadinessBar } from "@/components/BriefPane";
+import { ExportDialog } from "@/components/ExportDialog";
+import { ParticleGlobe } from "@/components/ParticleGlobe";
+import { StoryStrip } from "@/components/StoryStrip";
+import { FollowUp } from "@/components/FollowUp";
+import { encodeShare } from "@/lib/share";
 import { StatusIcon, tagOf } from "@/components/Status";
 
 type Phase = "input" | "loading" | "result";
@@ -35,6 +41,12 @@ export default function Home() {
   const [checked, setChecked] = useState<Set<string>>(new Set());
   const [extras, setExtras] = useState<ChecklistEntry[]>([]);
   const [dark, setDark] = useState<boolean | null>(null); // null = follow the system
+  const [reply, setReply] = useState("");
+  const [replyAll, setReplyAll] = useState(""); // every reply checked so far; offsets of reply-sourced points point into this
+  const [changes, setChanges] = useState<Change[] | null>(null);
+  const origin = useSyncExternalStore(() => () => {}, () => window.location.origin, () => "");
+  const [replyBusy, setReplyBusy] = useState(false);
+  const [replyError, setReplyError] = useState<string | null>(null);
 
   useEffect(() => {
     if (dark !== null) document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -73,6 +85,10 @@ export default function Home() {
       setRemoved(new Set());
       setChecked(new Set());
       setExtras([]);
+      setReply("");
+      setReplyAll("");
+      setChanges(null);
+      setReplyError(null);
       setTab("review");
       setPhase("result");
       const c = (s: Status) => r.items.filter((i) => i.status === s).length;
@@ -96,7 +112,53 @@ export default function Home() {
     if (it) setItems((cur) => setValue(cur, it.id, v));
   };
 
+  const checkReply = async () => {
+    if (!reply.trim() || !data) return;
+    if (reply.length > MAX_INPUT_CHARS) return setReplyError(ERRORS.too_long);
+    setReplyBusy(true);
+    setReplyError(null);
+    try {
+      const res = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: reply, pack: data.pack }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setReplyError(ERRORS[body.error as string] ?? "Something went wrong on our side. Your reply is kept: try again.");
+        return;
+      }
+      const r = body as AnalyzeResponse;
+      // keep earlier replies in the text so earlier highlights stay valid; shift this reply's offsets past them
+      const prefix = replyAll ? `${replyAll}\n\n` : "";
+      const off = Array.from(prefix).length;
+      const shift = (s: [number, number]): [number, number] => [s[0] + off, s[1] + off];
+      const shifted = r.items.map((it) => ({ ...it, span: it.span && shift(it.span), more: it.more?.map((m) => ({ ...m, span: shift(m.span) })) }));
+      const found = compareFollowUp(items, shifted);
+      setChanges(found);
+      setReplyAll(prefix + reply);
+      setReply("");
+      setAnnounce(found.length ? `Reply checked: ${found.length} point${found.length === 1 ? "" : "s"} to review.` : "Reply checked: nothing changes the brief.");
+    } catch {
+      setReplyError("Could not reach the server. Your reply is kept: check your connection and try again.");
+    } finally {
+      setReplyBusy(false);
+    }
+  };
+  const applyOne = (c: Change) => {
+    setItems((cur) => applyChange(cur, c));
+    setChanges((cs) => (cs ?? []).filter((x) => x.id !== c.id));
+    setAnnounce(`${c.label} updated from the client’s reply.`);
+  };
+  const dismissOne = (c: Change) => setChanges((cs) => (cs ?? []).filter((x) => x.id !== c.id));
+  const applyAnswers = () => {
+    const a = (changes ?? []).filter((c) => c.kind === "answers");
+    setItems((cur) => applyAll(cur, a));
+    setChanges((cs) => (cs ?? []).filter((c) => c.kind !== "answers"));
+    setAnnounce(`${a.length} points confirmed from the client’s reply.`);
+  };
+
   const reset = () => {
+    setReply("");
+    setReplyAll("");
+    setChanges(null);
+    setReplyError(null);
     setPhase("input");
     setData(null);
     setItems([]);
@@ -109,7 +171,7 @@ export default function Home() {
   return (
     <div className="min-h-screen pb-20">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-sheet focus:p-2">Skip to content</a>
-      <header className="flex items-center justify-between gap-3 border-b border-rule px-4 py-3 sm:px-6">
+      <header className="flex items-center justify-between gap-3 border-b border-rule px-4 py-3 sm:px-6 print:hidden">
         <div className="flex items-baseline gap-3">
           <span className="serif text-2xl font-semibold tracking-tight">
             BriefReady
@@ -127,31 +189,38 @@ export default function Home() {
       <main id="main" className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6">
         {!showResult && (
           <section className="mx-auto max-w-3xl" aria-labelledby="paste-h">
-            <h1 id="paste-h" className="serif text-4xl font-medium leading-tight sm:text-5xl">
-              Paste the request.<br />See what the client actually said.
-            </h1>
-            <p className="mt-3 text-lg text-ink-soft">No assumption is ever presented as a fact.</p>
-            <label htmlFor="paste" className="tag mt-8 block text-ink-soft">Client request</label>
-            <textarea
-              id="paste"
-              className="original mt-1 min-h-56 w-full rounded-[3px] border border-rule bg-sheet p-4"
-              placeholder="Paste a client's message here: WhatsApp, email, or a voice-note transcript."
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              aria-describedby="paste-note paste-count"
-            />
-            <div className="mt-1 flex justify-between text-sm text-ink-soft">
-              <p id="paste-note">Emails and phone numbers are masked before analysis. Text is processed by an AI service. Nothing is stored.</p>
-              <p id="paste-count" className={text.length > MAX_INPUT_CHARS ? "st-missing font-semibold" : ""}>{text.length.toLocaleString()} / {MAX_INPUT_CHARS.toLocaleString()}</p>
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h1 id="paste-h" className="serif text-4xl font-medium leading-tight sm:text-5xl">
+                  Paste the request.<br />See what the client actually said.
+                </h1>
+                <p className="mt-3 text-lg text-ink-soft">No assumption is ever presented as a fact. Every point is quoted word for word or marked to be confirmed.</p>
+              </div>
+              <ParticleGlobe />
             </div>
-            {error && <p role="alert" className="mt-3 border border-dotted border-missing p-3 st-missing">{error}</p>}
-            <div className="mt-4 flex flex-wrap gap-3">
-              <button type="button" id="analyse" className="btn" disabled={!text.trim()} onClick={() => analyse(text)}>Analyse</button>
-              <button type="button" id="sample" className="btn-ghost" onClick={() => { setText(SAMPLE_REQUEST); setError(null); }}>Try sample</button>
+            <div className="mt-8 rounded-[4px] border border-rule bg-sheet p-4 shadow-sm">
+              <label htmlFor="paste" className="tag block text-ink-soft">Client request</label>
+              <textarea
+                id="paste"
+                className="original mt-1 min-h-48 w-full rounded-[3px] border border-rule bg-paper p-4"
+                placeholder="Paste a client's message here: WhatsApp, email, or a voice-note transcript."
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                aria-describedby="paste-note paste-count"
+              />
+              <div className="mt-1 flex justify-between gap-3 text-sm text-ink-soft">
+                <p id="paste-note">Emails and phone numbers are masked before analysis. Text is processed by an AI service. Nothing is stored.</p>
+                <p id="paste-count" className={`shrink-0 font-mono ${text.length > MAX_INPUT_CHARS ? "st-missing font-semibold" : ""}`}>{text.length.toLocaleString()} / {MAX_INPUT_CHARS.toLocaleString()}</p>
+              </div>
+              {error && <p role="alert" className="mt-3 border border-dotted border-missing p-3 st-missing">{error}</p>}
+              <div className="mt-3 flex flex-wrap gap-3">
+                <button type="button" id="analyse" className="btn" disabled={!text.trim()} onClick={() => analyse(text)}>Analyse request <span aria-hidden="true">→</span></button>
+                <button type="button" id="sample" className="btn-ghost" onClick={() => { setText(SAMPLE_REQUEST); setError(null); }}>Try sample</button>
+              </div>
             </div>
             <ul className="mt-10 grid gap-4 border-t border-rule pt-6 sm:grid-cols-3" aria-label="How points are marked">
               {(["confirmed", "unclear", "missing"] as Status[]).map((s) => (
-                <li key={s} className={`note note-${s}`}>
+                <li key={s} className={`note note-${s}`} style={s === "unclear" ? { borderLeftStyle: "solid" } : undefined}>
                   <span className={`tag inline-flex items-center gap-1 st-${s}`}><StatusIcon status={s} />{s.toUpperCase()}</span>
                   <p className="mt-1 text-sm text-ink-soft">
                     {s === "confirmed" ? "The client said it clearly. Quoted word for word." : s === "unclear" ? "The client said something vague, hedged or approximate." : "The client never mentioned it. We ask."}
@@ -169,24 +238,35 @@ export default function Home() {
                 <span className="tag text-accent">Basic mode </span>AI is unavailable, so this review uses rules only. Results may miss details.
               </p>
             )}
-            <nav className="mb-4 flex gap-2 min-[1200px]:hidden" aria-label="Sections">
+            <nav className="mb-4 flex gap-2 min-[1200px]:hidden print:hidden" aria-label="Sections">
               {([["review", "Review", "min-[900px]:hidden"], ["brief", "Brief", ""], ["questions", "Questions", ""]] as [Tab, string, string][]).map(([k, l, c]) => (
                 <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={`${c} min-h-11 flex-1 rounded-[3px] border px-3 font-semibold ${tab === k ? "border-accent bg-accent text-[var(--on-accent)]" : "border-rule bg-sheet"}`}>{l}</button>
               ))}
             </nav>
 
             <div className="grid gap-6 min-[900px]:grid-cols-2 min-[1200px]:grid-cols-[1fr_1.1fr_1.2fr]">
-              <section aria-labelledby="orig-h" className={`${tab === "review" ? "block" : "hidden"} min-[900px]:block`}>
+              <section aria-labelledby="orig-h" className={`${tab === "review" ? "block" : "hidden"} min-[900px]:block print:hidden`}>
                 <div className="flex items-center justify-between">
                   <h2 id="orig-h" className="tag text-ink-soft">Original request</h2>
                   <button type="button" className="link min-h-11 text-sm min-[900px]:hidden" aria-expanded={origOpen} onClick={() => setOrigOpen((o) => !o)}>{origOpen ? "Collapse" : "Expand"}</button>
                 </div>
-                <div className={`${origOpen ? "block" : "hidden"} min-[900px]:block min-[900px]:sticky min-[900px]:top-4 note mt-1 max-h-[calc(100vh-8rem)] overflow-auto`}>
+                <div className={`${origOpen ? "block" : "hidden"} min-[900px]:block note mt-1 max-h-[calc(100vh-8rem)] overflow-auto`}>
                   {phase === "loading" ? <div className="original">{text}</div> : <HighlightedText text={analysed} items={items} tags={tags} selected={selected} onSelect={select} />}
+                </div>
+                {replyAll && phase === "result" && (
+                  <div className="mt-4">
+                    <h2 id="reply-h" className="tag text-ink-soft">Client reply</h2>
+                    <div className="note mt-1 max-h-72 overflow-auto" aria-labelledby="reply-h">
+                      <HighlightedText from="reply" text={replyAll} items={items} tags={tags} selected={selected} onSelect={select} />
+                    </div>
+                  </div>
+                )}
+                <div className="hidden min-[900px]:block">
+                  <StoryStrip />
                 </div>
               </section>
 
-              <div className={`${tab === "review" ? "block" : "hidden"} min-[900px]:block`}>
+              <div className={`${tab === "review" ? "block" : "hidden"} min-[900px]:block print:hidden`}>
                 {phase === "loading" ? <Skeleton /> : (
                   <>
                     {items.every((i) => i.status === "missing") && <p className="mb-3 serif">We couldn’t find specific details. Here are the questions to start with.</p>}
@@ -196,10 +276,17 @@ export default function Home() {
               </div>
 
               <div className="flex flex-col gap-8 min-[900px]:col-span-2 min-[1200px]:col-span-1">
-                <div className={`${tab === "brief" ? "block" : tab === "review" ? "hidden min-[900px]:block" : "hidden"} min-[1200px]:block`}>
+                <div className={`${tab === "brief" ? "block" : tab === "review" ? "hidden min-[900px]:block" : "hidden"} min-[1200px]:block print:block`}>
                   {phase === "loading" ? <Skeleton /> : (
                     <>
-                      <BriefEditor rows={view.brief} text={briefToText(view.brief, data?.packName ?? "")} onEdit={onBriefEdit} />
+                      <BriefEditor
+                        rows={view.brief}
+                        text={briefToText(view.brief, data?.packName ?? "")}
+                        onEdit={onBriefEdit}
+                        actions={<ExportDialog data={{ packName: data?.packName ?? "", brief: view.brief, checklist: checklist.map((c) => ({ ...c, done: checked.has(c.id) })), questions: view.questions }} />}
+                        markdown={briefToMarkdown(view.brief, view.questions, data?.packName ?? "", view.readiness)}
+                        whatsapp={briefToWhatsApp(view.brief, view.questions, data?.packName ?? "")}
+                      />
                       <ChecklistEditor
                         entries={checklist}
                         checked={checked}
@@ -213,8 +300,32 @@ export default function Home() {
                     </>
                   )}
                 </div>
-                <div className={`${tab === "questions" ? "block" : "hidden"} min-[1200px]:block`}>
-                  {phase === "loading" ? <Skeleton /> : <QuestionList questions={view.questions} text={questionsToText(view.questions)} />}
+                <div className={`${tab === "questions" ? "block" : "hidden"} min-[1200px]:block print:block`}>
+                  {phase === "loading" ? <Skeleton /> : (
+                    <div className="flex flex-col gap-8">
+                      <QuestionList
+                        questions={view.questions}
+                        text={questionsToText(view.questions)}
+                        shareUrl={
+                          origin && view.questions.length
+                            ? `${origin}/reply#${encodeShare({ v: 1, p: data?.packName ?? "", q: view.questions.map((q) => ({ l: items.find((i) => i.id === q.itemId)?.label ?? "", t: q.text })) })}`
+                            : undefined
+                        }
+                      />
+                      <FollowUp
+                        reply={reply}
+                        onReply={setReply}
+                        busy={replyBusy}
+                        error={replyError}
+                        changes={changes}
+                        limit={MAX_INPUT_CHARS}
+                        onCheck={checkReply}
+                        onApply={applyOne}
+                        onDismiss={dismissOne}
+                        onApplyAnswers={applyAnswers}
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -223,7 +334,7 @@ export default function Home() {
       </main>
 
       {phase === "result" && (
-        <footer className="fixed inset-x-0 bottom-0 border-t border-rule bg-sheet px-4 py-3 sm:px-6">
+        <footer className="fixed inset-x-0 bottom-0 border-t border-rule bg-sheet px-4 py-3 sm:px-6 print:hidden">
           <ReadinessBar r={view.readiness} />
         </footer>
       )}

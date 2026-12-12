@@ -38,12 +38,41 @@ function CopyButton({ label, text, id }: { label: string; text: string; id: stri
   );
 }
 
-export function BriefEditor({ rows, text, onEdit }: { rows: BriefRow[]; text: string; onEdit: (slot: string, v: string) => void }) {
+export function download(name: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/markdown;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+export function BriefEditor({
+  rows,
+  text,
+  onEdit,
+  markdown,
+  whatsapp,
+  actions,
+}: {
+  rows: BriefRow[];
+  text: string;
+  onEdit: (slot: string, v: string) => void;
+  markdown?: string;
+  whatsapp?: string;
+  actions?: React.ReactNode;
+}) {
   return (
     <section aria-labelledby="brief-h">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="brief-h" className="tag text-ink-soft">Draft brief</h2>
-        <CopyButton id="copy-brief" label="Copy brief" text={text} />
+        <div className="flex flex-wrap gap-2 print:hidden" role="group" aria-label="Export the brief">
+          <CopyButton id="copy-brief" label="Copy brief" text={text} />
+          {whatsapp && <CopyButton id="copy-whatsapp" label="Copy for WhatsApp" text={whatsapp} />}
+          {markdown && <button id="download-md" type="button" className="btn-ghost" onClick={() => download("brief.md", markdown)}>Download .md</button>}
+          <button id="print-brief" type="button" className="btn-ghost" onClick={() => window.print()}>Print / PDF</button>
+          {actions}
+        </div>
       </div>
       <div className="page mt-2">
         <dl className="flex flex-col gap-3">
@@ -131,12 +160,15 @@ export function ChecklistEditor({
   );
 }
 
-export function QuestionList({ questions, text }: { questions: QuestionOut[]; text: string }) {
+export function QuestionList({ questions, text, shareUrl }: { questions: QuestionOut[]; text: string; shareUrl?: string }) {
   return (
     <section aria-labelledby="q-h">
       <div className="flex items-center justify-between gap-2">
         <h2 id="q-h" className="tag text-ink-soft">Questions to send</h2>
-        <CopyButton id="copy-questions" label="Copy questions" text={text} />
+        <div className="flex flex-wrap gap-2 print:hidden">
+          <CopyButton id="copy-questions" label="Copy questions" text={text} />
+          {shareUrl && <CopyButton id="copy-form-link" label="Copy client form link" text={shareUrl} />}
+        </div>
       </div>
       <div className="page mt-2">
         {questions.length === 0 ? (

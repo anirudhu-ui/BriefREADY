@@ -46,8 +46,17 @@ export function ItemCard({ item, tag, active, onSelect, onStatus, onValue }: Pro
         <p className="mt-2 text-ink-soft">No mention: ask the client</p>
       ) : (
         <>
+          {item.origin === "reply" && (
+            <p className="tag mt-2 text-accent">
+              From the client’s reply{item.previous ? ` · was ${item.previous.status}${item.previous.quote ? `: “${item.previous.quote}”` : ""}` : ""}
+            </p>
+          )}
           {item.quote && <p className="quote mt-2">“{item.quote}”</p>}
-          {item.more?.map((m) => <p key={m.span[0]} className="quote mt-1">“{m.quote}”</p>)}
+          {item.more?.map((m, i) => (
+            <p key={`${m.span[0]}-${i}`} className="quote mt-1">
+              “{m.quote}”{m.reply && <span className="tag ml-2 text-accent">from reply</span>}
+            </p>
+          ))}
           {item.value && <p className="mt-1 text-sm">You wrote: <span className="serif">{item.value}</span></p>}
           {item.status === "unclear" && item.reason && <p className="mt-1 text-sm text-ink-soft">{item.reason}</p>}
         </>

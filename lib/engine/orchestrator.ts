@@ -4,7 +4,8 @@ import { maskPII } from "./mask";
 import { matchPatterns, scan } from "./scan";
 import { normalizeWithMap } from "./text";
 import { detectPack } from "./packs";
-import { type Candidate, type Verified, verifyCandidates } from "./verifier";
+import { type Candidate, type Verified, clauseAround, verifyCandidates } from "./verifier";
+import { amountsOf, sameValue } from "./values";
 import type { LlmFn } from "./llm";
 import { buildView } from "./derive";
 
@@ -12,6 +13,7 @@ export interface AnalyzeOptions {
   llm?: LlmFn | null;
   packs?: Pack[];
   lexicon?: LexEntry[];
+  packId?: string; // analyse against this pack instead of detecting one (used for client replies)
 }
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "other";
@@ -59,7 +61,9 @@ function ruleCandidates(text: string, pack: Pack, lexicon: LexEntry[]): Candidat
 const rank = (v: Verified) => (v.status === "confirmed" ? 0 : 4) + (v.entry ? 2 : 0) + (v.source === "llm" ? 0 : 1);
 
 export async function analyze(text: string, opts: AnalyzeOptions = {}): Promise<AnalyzeResponse> {
-  const packs = opts.packs ?? PACKS;
+  const allPacks = opts.packs ?? PACKS;
+  const forced = opts.packId ? allPacks.find((p) => p.id === opts.packId) : undefined;
+  const packs = forced ? [forced] : allPacks;
   const lexicon = opts.lexicon ?? LEXICON;
 
   let llmOut: Awaited<ReturnType<LlmFn>> | null = null;
@@ -71,7 +75,7 @@ export async function analyze(text: string, opts: AnalyzeOptions = {}): Promise<
     }
   }
 
-  const det = detectPack(text, packs);
+  const det = forced ? { pack: forced, ambiguous: false } : detectPack(text, packs);
   let pack = det.pack;
   if (det.ambiguous && llmOut) pack = packs.find((p) => p.id === llmOut!.pack) ?? pack;
 
@@ -123,6 +127,30 @@ export async function analyze(text: string, opts: AnalyzeOptions = {}): Promise<
     if (CORRECTION.test(after)) primaries.set(slot, { ...v, status: "unclear", reason: "The client corrected this in the same message.", entry: undefined });
   }
 
+  // two different numbers for the same point ("500 words ... make it 700 words", "budget 20k ... budget 30k") are a contradiction
+  const conflicts = new Map<string, { quote: string; span: [number, number] }[]>();
+  const MONEYISH = /\b(?:budget|pay|paying|spend|cost|price|charge|fee|total|rupees)\b/i;
+  const DUEISH = /\b(?:live|deliver\w*|deadline|due|need(?:ed)?|finish\w*|complete\w*|ready|launch\w*|submit\w*)\b/i;
+  for (const [slot, v] of primaries) {
+    if (v.status !== "confirmed" || ["pages", "features"].includes(slot)) continue;
+    const group: Verified[] = [];
+    for (const x of verified.filter((y) => !y.standalone && y.slot === slot && y.status === "confirmed" && (slot === "deadline" || amountsOf(y.quote).length > 0)).sort((a, b) => a.span[0] - b.span[0])) {
+      if (group.some((g) => overlaps(g.span, x.span))) continue;
+      if (slot === "budget" && !MONEYISH.test(clauseAround(text, x.span))) continue; // a price for an extra is not the budget
+      if (slot === "deadline" && !DUEISH.test(clauseAround(text, x.span))) continue; // a start or event date is not the deadline
+      group.push(x);
+    }
+    const first = group[0];
+    if (!first) continue;
+    const sig = (x: Verified) => amountsOf(x.quote).join("|");
+    const differs = (x: Verified) => (slot === "deadline" ? !sameValue("deadline", first.quote, x.quote) : sig(x) !== sig(first));
+    const others = group.filter((x, i) => i > 0 && differs(x));
+    if (!others.length) continue;
+    const distinct = others.filter((x, i) => others.findIndex((y) => (slot === "deadline" ? sameValue(slot, x.quote, y.quote) : sig(y) === sig(x))) === i);
+    primaries.set(slot, { ...first, status: "unclear", reason: `The request gives two different values: ${[first, ...distinct].map((x) => `“${x.quote}”`).join(" and ")}.`, entry: undefined });
+    conflicts.set(slot, distinct.map((x) => ({ quote: x.quote, span: x.span })));
+  }
+
   const more = new Map<string, { quote: string; span: [number, number] }[]>();
   const COUNT = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)[- ]pages?\b/i;
   for (const [slot, v] of primaries) {
@@ -153,7 +181,15 @@ export async function analyze(text: string, opts: AnalyzeOptions = {}): Promise<
       items.push({ id: "", ...base(slot), label: slot.label, status: "missing", reason: "No mention in the request.", question: slot.question, source: "rule" });
       continue;
     }
-    const q = v.status === "unclear" ? (v.entry && v.entry.slot === slot.slot ? v.entry.question.replace("{quote}", v.quote) : slot.question) : undefined;
+    const clash = conflicts.get(slot.slot);
+    const q =
+      v.status === "unclear"
+        ? clash
+          ? `You mentioned ${[v.quote, ...clash.map((c) => c.quote)].map((x) => `“${x}”`).join(" and ")} for ${slot.label.toLowerCase()}. Which one should we use?`
+          : v.entry && v.entry.slot === slot.slot
+            ? v.entry.question.replace("{quote}", v.quote)
+            : slot.question
+        : undefined;
     items.push({
       id: "",
       ...base(slot),
@@ -161,7 +197,7 @@ export async function analyze(text: string, opts: AnalyzeOptions = {}): Promise<
       status: v.status,
       quote: v.quote,
       span: v.span,
-      more: more.get(slot.slot),
+      more: clash ?? more.get(slot.slot),
       reason: v.status === "unclear" ? v.reason : undefined,
       question: q,
       why: v.status === "unclear" && v.entry && v.entry.slot === slot.slot ? v.entry.why : slot.why ?? DEFAULT_WHY,

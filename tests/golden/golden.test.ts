@@ -6,12 +6,14 @@ import { checkConfirmable } from "../../lib/engine/verifier";
 import { LEXICON } from "../../data";
 
 interface Rec { id: string; synthetic: boolean; project_type: string; request_text: string }
-const recs = JSON.parse(readFileSync(new URL("./golden.json", import.meta.url), "utf8")) as Rec[];
+const load = (f: string) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8")) as Rec[];
+// golden.json is hand-built; adaption-golden.json holds the 58 Adaption-generated requests (7 project types).
+const recs = [...load("./golden.json"), ...load("./adaption-golden.json")];
 
 describe("golden set (Basic mode)", () => {
   it("has at least 10 records covering 6 project types, all marked synthetic", () => {
-    expect(recs.length).toBeGreaterThanOrEqual(10);
-    expect(new Set(recs.map((r) => r.project_type)).size).toBeGreaterThanOrEqual(6);
+    expect(recs.length).toBeGreaterThanOrEqual(70);
+    expect(new Set(recs.map((r) => r.project_type)).size).toBeGreaterThanOrEqual(7);
     expect(recs.every((r) => r.synthetic)).toBe(true);
   });
   for (const r of recs) {

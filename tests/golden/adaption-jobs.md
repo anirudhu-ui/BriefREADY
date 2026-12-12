@@ -14,3 +14,11 @@ Second batch, launched 2026-12-10 UTC, one job per project type (the pipeline re
 | content | 8 | 285a4280-6d41-4390-b0e5-969927b5e203 |
 | automation | 6 | 39031b03-a77a-4479-bef1-792c83b5e95f |
 | generic | 4 | 34e01a16-1985-4a16-82a6-448ba8f39ade |
+
+## Status, 11 Dec 2026
+
+All seven exports were downloaded and converted into `tests/golden/adaption-golden.json` (58 requests; `project_type` is the job's `enhanced_completion`, the request is `enhanced_prompt`). Every 4th record per type is marked `holdout` (16); the other 42 are `tune`. The raw exports stay in the git-ignored `adaption/` folder.
+
+Run them with `npm run eval:adaption` (results in `adaption-results.md`) and `npm test` (the hard rules run on all 58).
+
+Not done yet: expected slot labels. The Adaption rows carry only the project type, so slot agreement and Unclear recall are still measured on the 12 hand-built records. Human labels are the next step.

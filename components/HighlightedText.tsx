@@ -8,13 +8,19 @@ interface Props {
   tags: Map<string, string>;
   selected: string | null;
   onSelect: (id: string) => void;
+  from?: "original" | "reply"; // which text these offsets point into
 }
 
-export function HighlightedText({ text, items, tags, selected, onSelect }: Props) {
+export function HighlightedText({ text, items, tags, selected, onSelect, from = "original" }: Props) {
   const cps = Array.from(text);
+  const reply = from === "reply";
   const marks = items
-    .filter((i) => i.span && i.status !== "missing")
-    .flatMap((i) => [i, ...(i.more ?? []).map((m) => ({ ...i, ...m, extra: true }))] as (Item & { extra?: boolean })[])
+    .filter((i) => i.status !== "missing")
+    .flatMap((i) => {
+      const own = (i.origin === "reply") === reply && i.span ? [i] : [];
+      const extras = (i.more ?? []).filter((m) => Boolean(m.reply) === reply).map((m) => ({ ...i, ...m, extra: true }));
+      return [...own, ...extras] as (Item & { extra?: boolean })[];
+    })
     .sort((a, b) => a.span![0] - b.span![0]);
   const nodes: React.ReactNode[] = [];
   let pos = 0;

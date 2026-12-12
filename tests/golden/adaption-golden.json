@@ -1,0 +1,466 @@
+[
+ {
+  "id": "adp-website-01",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "Email: Dear Freelancer, we require a professional website for our boutique college in Pune. We need a Home page, Faculty directory, Admissions portal, and Gallery page. We will provide all text and high-res images by Monday. Our budget is ₹80,000 and the project must be live by October 15th.",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-website-02",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "WhatsApp DM: Hey! Looking for a fancy portfolio site for my photography business. I need it to look 'modern' and clean 📸. Budget is around 15-20k, but let me know if that works.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-website-03",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "Hi, following up on our chat about the reptile rescue group needing a new online presence, can you build us a site? We need it ready before the monsoon season hits, but I'm not sure exactly when that starts. Also, we haven't decided if we are providing the snake safety photos or if you need to source stock images, and the committee hasn't approved a final budget yet, just a rough idea of 40k to 60k rupees.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-website-04",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "Hi, we need a proper website for our new export business in Surat that looks very professional and trustworthy for international buyers. We are hoping to launch before the Diwali season but haven't fixed a exact date yet, and our budget is somewhere around 40k to 60k depending on features. Please let me know if you can handle the content writing and images since we only have a rough logo right now.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-website-05",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "Good morning, I require a formal proposal for a personal portfolio website that integrates with my existing creative tools. The project duration should be approximately two months, however, the specific deliverables regarding content migration from my old site are undefined, and the budget range is loose depending on your hourly rate.",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-website-06",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "Hi, I need a portfolio site for my photography work similar to the Readymag examples I saw, but I'm not sure if I should supply the high-res images or if you can source stock photos for the placeholders. Also, my budget is around 25k but I don't know if that covers everything since I haven't listed all the pages yet.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-website-07",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "Hi, saw your portfolio and thinking you might be good for our new cafe in Indiranagar? 🍕 We need a site up before the monsoon hits, budget is around 40-50k but flexible. Not sure if we have the photos ready yet or if you handle that, just need it to look modern and warm. Let me know!",
+  "split": "tune"
+ },
+ {
+  "id": "adp-website-08",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "Hi, I need a quick portfolio site for my photography business in Pune, maybe something minimalist? 📸 Not sure what pages I need yet or if I should write the text myself, but I'd like to get started soon.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-website-09",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "WhatsApp: Hey! I need a fancy looking site for my boutique in Mumbai. I'm thinking maybe 20k to 30k? Let me know if you can do it by the time the festive season starts 🌸",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-website-10",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "Hello, looking for someone to build a creative portfolio using Figma and Canva designs I already have, though I might change the layout later. We need it done before my gallery opening next month, and I'm hoping the cost stays under $500 but haven't finalized the currency or payment schedule.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-website-11",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "Hey! 👋 Need a super polished portfolio website for my art, must look amazing on mobile. I forgot to mention I need a contact form and maybe a blog section? My boss will decide on the final design but she's away until sometime next week, so let's just start coding and see how it goes.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-website-12",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "Hi, we need a proper website for our new consultancy firm in Mumbai to look more established, similar to the one we discussed last month but with a better feel. The budget is around 50k to 80k depending on what you suggest, and we need it ready before the festive season starts. Please let me know if you can handle the content writing as well since our team is swamped.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-website-13",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "Email: I am looking for a professional portfolio to showcase my architecture projects. I will provide the high-res images and all the bio text, and the budget is $1,200. Please let me know if you can have the Home, Projects, and Contact pages live by October 15th.",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-website-14",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "website",
+  "request_text": "Hi! I need a professional looking site for my boutique in Mumbai. I'm thinking maybe 20k to 30k, and it needs to be ready by the Diwali season. My partner will decide on the final look, so just let me know if you can do something fancy!",
+  "split": "tune"
+ },
+ {
+  "id": "adp-app-01",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "app",
+  "request_text": "WhatsApp DM: Hey! I need an app for my boutique like the one we talked about last time. It should look very modern and sleek. Budget is around 50-80. Let me know if you can do this quickly!",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-app-02",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "app",
+  "request_text": "Formal Brief: We require a custom inventory management system for our warehouse in Mumbai. The solution must be a web app with real-time stock tracking and automated low-stock alerts. Our budget is ₹2,00,000 and the final delivery date is November 15th, 2024.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-app-03",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "app",
+  "request_text": "Hi, I represent a community group looking to build an app for local events similar to the one our neighbors use, but we haven't decided on the budget or which platforms to target yet. Could you let me know roughly how long this might take since we are hoping to launch before the holiday season? We also need to figure out who will provide the branding assets later on.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-app-04",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "app",
+  "request_text": "Email: I am looking for a professional to develop a comprehensive student portal for my academy. The project must include a course management system, student attendance tracking, and a payment gateway for iOS and Android. My budget is 5000 USD and we need the final handover by November 15th.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-app-05",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "app",
+  "request_text": "WhatsApp DM: Hey, i need a delivery app for my bakery in Mumbai. Just make it look modern and clean, maybe like Zomato but for cakes. Need it by the time we launch our new store next month!",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-app-06",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "app",
+  "request_text": "Hi, hope you're good, we need a student app for our coaching center in Pune similar to the one my cousin uses but don't know the name, maybe we can discuss features later? Budget is around 50k to 80k INR depending on complexity, and we need it before the new term starts soon. Also not sure if we need iOS or just Android for now, let me know your thoughts.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-app-07",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "app",
+  "request_text": "Hi, I need a mobile app for my dry cleaning business in Piscataway where customers can schedule pickups and deliveries, and it should automatically dispatch Uber drivers without me doing anything manually. We want to launch in about a month but haven't decided on the budget yet. Can you let me know if this is possible?",
+  "split": "tune"
+ },
+ {
+  "id": "adp-app-08",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "app",
+  "request_text": "Hi! I need a community app for my neighborhood group, something like Nextdoor but simpler. I'm looking for a very modern and clean vibe. Can you let me know if you're free to start soon? 🚀",
+  "split": "tune"
+ },
+ {
+  "id": "adp-app-09",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "app",
+  "request_text": "Looking for a developer to build a student community app for our college in Mumbai. 📱 It needs to have a feed for announcements and a way for students to book study rooms. Not sure about the tech stack, maybe React Native? We need this done before the next semester starts. DM me your rates.",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-app-10",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "app",
+  "request_text": "Hello, I require a formal proposal for an inventory management web application for our garment warehouse. The system must track stock levels in real-time and generate weekly reports for the manager. Our budget is approximately $5k to $8k USD, and we aim to go live by December 15th. Please specify which platforms you recommend for the backend.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-branding-01",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "branding",
+  "request_text": "Hi! I'm starting a boutique cafe in Bangalore and need a logo and some social media posts. I want it to feel very 'Apple' but for coffee ☕️. Let me know your price, I need this by the time we open next month!",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-branding-02",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "branding",
+  "request_text": "Hi, I'm launching a sustainable fashion label in Mumbai and need a logo that feels earthy and urgent, maybe like Patagonia but different. We need this ready before the monsoon season starts, budget is around 40k INR but flexible for the right vibe. Not sure if I need just the vector file or a full brand kit yet, and I haven't finalized the tagline so maybe leave space for it? Let me know if you can help.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-branding-03",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "branding",
+  "request_text": "Hi, need a social media kit for my new bakery in Pune, looking for something vibrant and engaging like the big brands but not sure exactly what files you need from me or how much this usually costs.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-branding-04",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "branding",
+  "request_text": "(Voice-note transcript): Hey, I'm starting this organic skincare line in Mumbai and need a logo and some packaging labels. I want it to feel very 'luxurious' and 'earthy' if that makes sense. I need this done by the time the trade fair opens next month. Let me know your charges!",
+  "split": "tune"
+ },
+ {
+  "id": "adp-branding-05",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "branding",
+  "request_text": "Can you make 5 posts and some stories for Instagram? I want them to look professional and match my brand, deadline is before the festival season starts, let me know your rate.",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-branding-06",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "branding",
+  "request_text": "Hi! I'm starting a new luxury boutique architecture firm in Mumbai and need a logo and a full brand kit that feels 'organic' and 'prestigious'. I want something with a vibe like Apple but for buildings. Can you let me know your charges? 🌿",
+  "split": "tune"
+ },
+ {
+  "id": "adp-branding-07",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "branding",
+  "request_text": "Hi, I'm launching a small organic skincare line in Pune and need someone to design a logo that feels earthy and pure, maybe with some leaf motifs? I don't have a strict deadline yet but hoping to launch before the festive season, and I'm not sure what file formats I'll need for the printer later. Also, should I provide the tagline or can you help brainstorm that?",
+  "split": "tune"
+ },
+ {
+  "id": "adp-branding-08",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "branding",
+  "request_text": "Hey, quick question on WhatsApp: we're launching a cloud kitchen in Pune called 'SpiceRoute' and need a logo + social media kit soonish, maybe under 40k INR? 🌶️ Not sure about colors yet but want it to feel energetic and modern, oh and do you handle packaging labels too or just digital stuff?",
+  "split": "tune"
+ },
+ {
+  "id": "adp-video-01",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "video",
+  "request_text": "Hey, we need a quick motion graphic for our new sustainable housing project in Pune to post on social soon-ish. Don't have a script yet, just want something that feels organic and earthy like that viral forest video everyone was sharing last week? Also not sure if we should supply the raw renders or if you can generate them. Let me know roughly what you charge per second since budget is flexible.",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-video-02",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "video",
+  "request_text": "Hey! I need a really punchy promo video for my new skincare line in Mumbai, something that feels like that viral organic soap ad from last month. Can you make it look high-end and luxe? I need it by the time the launch event happens 🚀",
+  "split": "tune"
+ },
+ {
+  "id": "adp-video-03",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "video",
+  "request_text": "Hey! I need a really high-end looking animation for my new boutique hotel project in Goa to show off the facade. I want it to feel like that one viral Zaha Hadid clip from a few years back. Can u do this by the time the site opens? 🏢✨",
+  "split": "tune"
+ },
+ {
+  "id": "adp-video-04",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "video",
+  "request_text": "Hey, I need a thumbnail for my new YouTube video about fixing Google Ads, something warm and friendly like Ali Abdaal's style with blue as the main color. Can you send over a few concepts? Not sure when I need the final file yet, just ASAP.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-video-05",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "video",
+  "request_text": "Hey! I need a cinematic walkthrough for my new villa project in Goa to show the flow of the spaces. It should feel very 'organic' and high-end like that one viral Zaha Hadid clip. I'm not sure how long it should be, maybe just a few minutes? Let me know your price.",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-video-06",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "video",
+  "request_text": "(Voice-note transcript): Hey, I need a really punchy promo for my new skincare line, something that feels very 'luxury' and aesthetic. I want it to be like that one viral reel with the fast cuts and gold transitions. Can you get this done by the time we launch next month? I'm not sure how long it should be, maybe a minute or so?",
+  "split": "tune"
+ },
+ {
+  "id": "adp-video-07",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "video",
+  "request_text": "Voice-note transcript: Hey, I need a cool promo video for my new cafe in Bangalore. Just make it feel high-energy like that one viral reel from last month, you know the one? I need it by the time we open next week, and my budget is kind of flexible.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-video-08",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "video",
+  "request_text": "Hi there, looking for a designer to make one thumbnail a week for my business channel, budget is around $20 per image but open to negotiation. I'll provide the video title and a short brief, but you'll need to source the hero image of me since I don't have good photos yet. Let me know if you can start soon.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-content-01",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "content",
+  "request_text": "(Voice-note transcript) Hi, I'm looking for a press release for my tech event in Bangalore. I need it by the time the venue is confirmed, and I'm thinking something around 500 words. Actually, make it 700. I'll pay 5000 INR.",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-content-02",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "content",
+  "request_text": "Hi, we need some website copy for our new cultural tourism initiative in Pokhara that feels authentic and respectful, maybe around 500 words or so? We are hoping to launch sometime before the festival season starts but haven't fixed a date yet, and I'm not sure what the budget should be for this kind of nuanced work.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-content-03",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "content",
+  "request_text": "Saw you specialize in newsletters. We need content for our finance blog's email list. Not sure if we want weekly or bi-weekly yet, and the topic range is broad—anything from investing to saving. Also, what's your rate? Is it per word or per email?",
+  "split": "tune"
+ },
+ {
+  "id": "adp-content-04",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "content",
+  "request_text": "Hey! I need some social captions for my new skincare line, maybe 5-10 posts? I want them to feel 'vibey' and fresh. Let me know your rate per post 💅",
+  "split": "tune"
+ },
+ {
+  "id": "adp-content-05",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "content",
+  "request_text": "Hi, saw your portfolio and need some website copy for my new bakery in Mumbai, something catchy and warm but I'm not sure about the exact word count or budget yet, maybe we can discuss? Also no real deadline just need it before the festive season starts.",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-content-06",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "content",
+  "request_text": "Hi! I need some captions for my Instagram page to make the brand feel more 'vibey'. I'm thinking maybe 5 or 6 posts, and I can pay 500 per post. Let me know if you can do it by the time the new collection drops! 💅",
+  "split": "tune"
+ },
+ {
+  "id": "adp-content-07",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "content",
+  "request_text": "Hello, I need 4 high-quality email newsletters written for my coaching business, each exactly 600 words, focusing on leadership strategies for women in tech. Tone should be empowering and practical. Budget is $400 total, deadline is December 15th. Please include 2 rounds of revisions.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-content-08",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "content",
+  "request_text": "Hi, loved the character depth in your last portfolio piece and hoping you can bring that same emotional resonance to some website copy for our new family drama series launching soon. We need the tone to be universally relatable but still culturally specific, maybe around 500 words total? Just send over a quote per word and let me know if you can start sometime next month before the festival rush.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-automation-01",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "automation",
+  "request_text": "Hi, I need a fast way to get my Shopify sales data into a Google Sheet automatically. I have a few thousand orders a month, so it should be reliable. Can you do this for me? 🚀",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-automation-02",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "automation",
+  "request_text": "Can you build a scraper for our e-commerce team to track competitor stock levels? We need it to run continuously but haven't defined the schedule or time zone. The data volume is roughly 5000 products, give or take. Please send a proposal.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-automation-03",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "automation",
+  "request_text": "Hi, I run a small textile shop in Jaipur and need someone to pull daily sales data from my WhatsApp Business account into a Google Sheet so I can track trends, but I'm not sure how often this should run or what the exact output columns should be yet. Also, I haven't decided on a budget since I'm still figuring out if this is worth the cost. Can you help me set this up?",
+  "split": "tune"
+ },
+ {
+  "id": "adp-automation-04",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "automation",
+  "request_text": "Hi! I have some messy customer lists from my shop in Dubai that need cleaning up fast. Can u fix the duplicates and formatting? I'm not sure how many rows there are exactly, maybe a few thousand. Let me know if you can do this cheap.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-automation-05",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "automation",
+  "request_text": "Hey! I need a way to get all the new leads from my website into a Google Sheet automatically so I don't have to copy paste them. I need this done fast. Just let me know if you can do it and what you'll charge 🚀",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-automation-06",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "automation",
+  "request_text": "Hi! I need a fast way to get all the lead info from a few different sites into my sheet so I dont have to copy paste. I'm looking for something reliable and I can pay a few hundred dollars depending on how it looks. Can you do this ASAP? 🚀",
+  "split": "tune"
+ },
+ {
+  "id": "adp-generic-01",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "generic",
+  "request_text": "Hey, I need some help with the corporate retreat in Bangalore, just like we talked about. Maybe some activities or a general plan for the weekend? Let me know what you charge for this kind of stuff 🌴",
+  "split": "holdout"
+ },
+ {
+  "id": "adp-generic-02",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "generic",
+  "request_text": "Hi, I need some help with the community outreach for the Bangalore fest, like we discussed. Just need you to sort out the vibe and the flow for the weekend—actually, maybe just the Saturday part. Let me know if you're free!",
+  "split": "tune"
+ },
+ {
+  "id": "adp-generic-03",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "generic",
+  "request_text": "We require assistance refining mission statements and guiding principles for a pro sports client in Mumbai, please submit a separate bid assuming typical parameters since everyone knows how long these should be.",
+  "split": "tune"
+ },
+ {
+  "id": "adp-generic-04",
+  "synthetic": true,
+  "source": "adaption",
+  "project_type": "generic",
+  "request_text": "Hi, I need some help with the corporate retreat in Bangalore, just like we discussed on the call. Maybe a few slides or some activity ideas? Let me know if you can do it by the time we fly out ✈️",
+  "split": "tune"
+ }
+]

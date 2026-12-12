@@ -37,10 +37,16 @@ const DURATION_SRC =
 // "30 seconds" on its own is a length, not a date; chrono reads it as "30 seconds from now".
 const BARE_DURATION = /^\d+\s*(?:seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?|months?|years?)$/i;
 
+// "a week" in "one thumbnail a week" is a frequency; "last month" in "like the one we saw last month" is a past reference.
+// Neither is a deadline.
+const FREQUENCY = /^(?:a|an|per|each|every)\s+(?:day|week|month|year)$/i;
+const PAST_REFERENCE = /^(?:last|previous)\s+\w+$|\bago$/i;
+
 export function parseTimes(text: string) {
   return chrono
     .parse(text, new Date(), { forwardDate: true })
     .filter((r) => !BARE_DURATION.test(r.text.trim()))
+    .filter((r) => !FREQUENCY.test(r.text.trim()) && !PAST_REFERENCE.test(r.text.trim()))
     .filter((r) => TEMPORAL.test(r.text) || /^[A-Z]/.test(r.text));
 }
 
@@ -96,6 +102,7 @@ const MONEY_A = `(?:${HEDGE})?${CUR}\\s?${NUM}${SUF}`;
 const MONEY_C = `\\bbudget(?:\\s+(?:is|of|will be|:))?\\s*${NUM}(?!\\d|[,.]\\d|\\s?(?:k|lakhs?|lacs?|l|m|mn|million|crores?|cr|thousand|rupees|dollars|bucks|usd|inr|euros?|days?|weeks?|pages?|months?)\\b)`;
 const MONEY_R = `(?:${HEDGE})?(?:${CUR}\\s?)?${NUM}${SUF}\\s*(?:to|-|–|and)\\s*(?:${CUR}\\s?)?${NUM}${SUF}`;
 const MONEY_B = `(?:${HEDGE})?${NUM}\\s?(?:k|lakhs?|lacs?|thousand|rupees|dollars|bucks|usd|inr|euros?)\\b`;
+const HAS_CURRENCY = /[₹$€£]|\d\s?(?:k|lakhs?|lacs?|l|m|mn|million|crores?|cr|thousand)\b|\b(?:rs|inr|usd|eur|gbp|rupees|dollars|bucks)\b/i;
 const RESP =
   "\\b(?:i['’]?ll|i will|i can|we['’]?ll|we will|we can|you(?:['’]?ll| will| can| should)|i(?:['’]ve| have)|we(?:['’]ve| have))\\s+(?:send|provide|share|give|supply|write|design|handle|create|upload|take care of|bring|get|have|do|ready)\\b[^.!?\\n,;]{0,60}";
 
@@ -139,6 +146,10 @@ export function scan(text: string, lexicon: LexEntry[]): ScanResult {
     push("date", r.index, r.text.length, { certain: r.start.isCertain("day") && r.start.isCertain("month") });
   }
   run(MONEY_R, "money");
+  // a bare range such as "5-10 posts" is a quantity, not money: keep ranges that carry a currency or a k/lakh suffix
+  for (let i = hits.length - 1; i >= 0; i--) {
+    if (hits[i].kind === "money" && !HAS_CURRENCY.test(hits[i].quote)) hits.splice(i, 1);
+  }
   run(MONEY_A, "money");
   run(MONEY_B, "money");
   run(MONEY_C, "money");

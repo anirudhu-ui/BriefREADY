@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f3eee3;
-  --sheet: #fbf8f1;
-  --ink: #1d1b16;
-  --ink-soft: #5b5648;
-  --rule: #dcd4c1;
-  --accent: #0e5a5a;
-  --on-accent: #fbf8f1;
+  --paper: #fef9ee;
+  --sheet: #ffffff;
+  --ink: #1d1c15;
+  --ink-soft: #3f4948;
+  --rule: #dbdcd3;
+  --accent: #004141;
+  --on-accent: #ffffff;
   --confirmed: #226b3d;
   --confirmed-bg: #d6e6d3;
   --unclear: #85500a;
@@ -97,3 +97,9 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .skeleton { background: var(--rule); opacity: 0.55; border-radius: 3px; animation: pulse 1.2s ease-in-out infinite alternate; }
 @keyframes pulse { from { opacity: 0.35; } to { opacity: 0.7; } }
 @media (prefers-reduced-motion: reduce) { .settle, .skeleton { animation: none; } * { scroll-behavior: auto !important; } }
+
+/* export dialog */
+.export-dialog::backdrop { background: rgb(29 28 21 / 0.45); }
+.stamp-slam { display: inline-block; font-size: 13px; padding: 4px 10px; animation: stampSlam 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes stampSlam { from { opacity: 0; transform: scale(2.2) rotate(-14deg); } to { opacity: 1; transform: rotate(-3deg); } }
+@media (prefers-reduced-motion: reduce) { .stamp-slam { animation: none; } }

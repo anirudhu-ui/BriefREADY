@@ -1,5 +1,5 @@
 // Ranker, brief renderer (Gate E), checklist, readiness. Pure: runs on server and client.
-import type { BriefRow, ChecklistEntry, Item, Pack, Priority, QuestionOut, View } from "./types";
+import type { BriefRow, ChecklistEntry, Item, Pack, Priority, QuestionOut, Readiness, View } from "./types";
 
 export const TBC = "To be confirmed";
 const W: Record<Priority, number> = { 1: 1, 2: 0.6, 3: 0.3 };
@@ -80,4 +80,26 @@ export function briefToText(brief: BriefRow[], packName: string): string {
 export function questionsToText(qs: QuestionOut[]): string {
   if (qs.length === 0) return "Hi! I have everything I need to start. Thanks!";
   return ["Hi! A few quick questions so I can start on the right foot:", "", ...qs.map((q, i) => `${i + 1}. ${q.text}`), "", "Thanks!"].join("\n");
+}
+
+export function briefToMarkdown(brief: BriefRow[], questions: QuestionOut[], packName: string, readiness?: Readiness): string {
+  const done = brief.filter((r) => r.value);
+  const open = brief.filter((r) => !r.value);
+  const lines = [`# Draft brief: ${packName}`, ""];
+  if (readiness) lines.push(`Readiness: ${readiness.confirmed} of ${readiness.total} decisions confirmed.`, "");
+  lines.push("## Confirmed", "");
+  lines.push(...(done.length ? done.map((r) => `- **${r.label}:** ${r.value}`) : ["- Nothing confirmed yet."]), "");
+  lines.push("## To be confirmed", "");
+  lines.push(...(open.length ? open.map((r) => `- **${r.label}:** ${r.note ?? "no mention in the request"}`) : ["- Nothing left."]), "");
+  lines.push("## Questions for the client", "");
+  lines.push(...(questions.length ? questions.map((q, i) => `${i + 1}. ${q.text}`) : ["Nothing left to ask."]), "");
+  return lines.join("\n");
+}
+
+// WhatsApp formatting: *bold* and _italic_
+export function briefToWhatsApp(brief: BriefRow[], questions: QuestionOut[], packName: string): string {
+  const lines = [`*Draft brief (${packName})*`, ""];
+  for (const r of brief) lines.push(`*${r.label}:* ${r.value ?? `_${TBC}_`}`);
+  if (questions.length) lines.push("", "*Questions for you*", ...questions.map((q, i) => `${i + 1}. ${q.text}`));
+  return lines.join("\n");
 }

@@ -9,7 +9,7 @@ export interface Item {
   status: Status;
   quote?: string;
   span?: [number, number]; // code-point offsets in the ORIGINAL text
-  more?: { quote: string; span: [number, number] }[]; // extra mentions for list slots
+  more?: { quote: string; span: [number, number]; reply?: boolean }[]; // extra mentions for list slots; reply = offsets are in the client's reply
   reason?: string;
   question?: string;
   why?: string;
@@ -19,6 +19,21 @@ export interface Item {
   priority: Priority;
   source: "rule" | "llm" | "client-reply" | "user";
   edited?: boolean;
+  origin?: "reply"; // span and quote point into the client's reply, not the original request
+  previous?: { status: Status; quote?: string }; // what this point was before the reply settled it
+}
+
+// What a later message from the client does to the brief.
+export type ChangeKind = "answers" | "changes" | "new" | "vague";
+export interface Change {
+  id: string;
+  kind: ChangeKind;
+  slot: string;
+  label: string;
+  quote: string; // the client's words, from the reply
+  span: [number, number]; // offsets in the (accumulated) reply text
+  previous?: string; // what the brief says now for this point
+  note?: string;
 }
 
 export interface QuestionOut {
@@ -77,6 +92,7 @@ export interface Pack {
   id: string;
   name: string;
   detectKeywords: string[];
+  strongKeywords?: string[]; // keywords that name the deliverable itself; they count 3x when detecting the pack
   slots: PackSlot[];
 }
 

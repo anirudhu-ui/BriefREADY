@@ -5,8 +5,8 @@ Mode: Basic (rules only). Records: 12, all synthetic. Expected labels: AI draft,
 
 | Split | Grounding rate | Slot agreement | Unclear recall | False-confirms |
 |---|---|---|---|---|
-| tune | 100% (36/36) | 89% (48/54) | 64% (7/11) | 1 |
-| holdout | 100% (21/21) | 67% (18/27) | 38% (3/8) | 0 |
+| tune | 100% (36/36) | 91% (49/54) | 64% (7/11) | 1 |
+| holdout | 100% (21/21) | 63% (17/27) | 38% (3/8) | 0 |
 | all | 100% (57/57) | 81% (66/81) | 53% (10/19) | 1 |
 
 False-confirms (pipeline said Confirmed, label said otherwise):
