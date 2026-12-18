@@ -25,12 +25,15 @@ and write a fresh blind request to replace it.
 | Hedge words: maybe, around, about, I think, hoping, if possible | unclear |
 | Client says it is undecided or they are unsure ("budget not fixed", "not sure about pages") | unclear |
 | Client asks for a price or rate but gives no figure of their own ("rate?", "what do you charge?") | budget: missing |
-| An amount with no currency or unit ("I can pay 500") | unclear |
+| An amount with no currency and no magnitude word ("Budget 8000", "I can pay 500") | unclear |
+| A single unhedged amount with a magnitude word ("25k", "1.5 lakh", "20 hazaar", "40 velu") | confirmed (the project's own tests treat "30 velu" as firm) |
 | A range or "up to" ("1 to 1.5 lakh", "up to 2.5 lakh") | unclear |
 | A named product or brand as an example ("like Notion") | references: confirmed |
 | An unnamed example ("that viral reel", "like the one we discussed", "like big brands") | references: unclear |
 | A relative or event date ("by Diwali", "before school reopens", "next month", "Friday") | deadline: unclear |
 | A calendar date ("20 January 2027", "12 March") | deadline: confirmed |
+| A specific duration, unhedged ("in 10 weeks", "in 2 weeks", "3 weeks from today") | deadline: confirmed ("about" or "around" makes it unclear) |
+| A date relative to an unnamed day ("10th of next month", "end of the month") | deadline: unclear |
 | Style words only ("modern", "clean", "premium", "fun") | visual_style: unclear |
 | A fact the client states plainly (their business, who approves, what pages) | confirmed, even if other parts of the message are vague |
 | Something you only infer, never stated | unclear if they touched the topic, missing if not |
