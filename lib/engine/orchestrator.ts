@@ -1,5 +1,6 @@
 import type { AnalyzeResponse, Hit, Item, LexEntry, Pack, PackSlot } from "./types";
-import { LEXICON, PACKS } from "../../data";
+import { LEXICON, MULTI_LEXICON, PACKS } from "../../data";
+import { detectLanguages } from "./language";
 import { maskPII } from "./mask";
 import { matchPatterns, scan } from "./scan";
 import { normalizeWithMap } from "./text";
@@ -13,26 +14,36 @@ export interface AnalyzeOptions {
   llm?: LlmFn | null;
   packs?: Pack[];
   lexicon?: LexEntry[];
+  mixed?: boolean; // the request mixes Hindi or Telugu in even if detection cannot tell (short client replies)
   packId?: string; // analyse against this pack instead of detecting one (used for client replies)
 }
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "other";
 const overlaps = (a: [number, number], b: [number, number]) => a[0] < b[1] && b[0] < a[1];
+const AWAY = /\b(?:away|unavailable|on leave|out of (?:the )?office|travell?ing|back)\b/i;
 const DEFAULT_WHY = "Needed before work can start.";
 
 function ruleCandidates(text: string, pack: Pack, lexicon: LexEntry[]): Candidate[] {
   const { sentences, hits } = scan(text, lexicon);
   const cands: Candidate[] = [];
+  const cpsText = Array.from(text);
   // a date in a sentence where the client promises to send something is the client's own date, not the project deadline
   const respSentences = new Set(hits.filter((h) => h.kind === "responsibility").map((h) => h.sentence));
   for (const slot of pack.slots) {
     for (const h of hits) {
       if (slot.slot === "deadline" && (h.kind === "date" || h.kind === "duration") && respSentences.has(h.sentence)) continue;
+      // "my boss is away until sometime next week" and "plan for the weekend" are not delivery dates
+      if (slot.slot === "deadline" && h.kind === "date" && (AWAY.test(clauseAround(text, h.span)) || (/^(?:the\s+)?weekend$/i.test(h.quote) && /\bfor\s+(?:the\s+)?$/i.test(cpsText.slice(0, h.span[0]).join(""))) || /\b(?:just|only)\s+(?:the\s+)?$/i.test(cpsText.slice(0, h.span[0]).join("")))) continue;
       if (slot.kinds?.includes(h.kind as never)) cands.push({ slot: slot.slot, status: "confirmed", quote: h.quote, hint: h.span, source: "rule" });
     }
     if (slot.patterns) {
       for (const h of matchPatterns(text, sentences, slot.patterns)) {
-        cands.push({ slot: slot.slot, status: "confirmed", quote: h.quote, hint: h.span, source: "rule" });
+        cands.push({ slot: slot.slot, status: "confirmed", quote: h.quote, hint: h.span, source: "rule", noClause: slot.stable });
+      }
+    }
+    if (slot.vaguePatterns) {
+      for (const h of matchPatterns(text, sentences, slot.vaguePatterns)) {
+        cands.push({ slot: slot.slot, status: "unclear", quote: h.quote, hint: h.span, source: "rule", reason: "Mentioned, but left open or not specific enough.", loose: true });
       }
     }
   }
@@ -44,6 +55,7 @@ function ruleCandidates(text: string, pack: Pack, lexicon: LexEntry[]): Candidat
       seenHedge.add(h.sentence);
     }
     const e = h.entry!;
+    if (e.slot === "deadline" && AWAY.test(clauseAround(text, h.span))) continue; // "away until next week" is not a deadline
     const known = e.slot && pack.slots.some((s) => s.slot === e.slot);
     cands.push({
       slot: known ? e.slot! : `x-${e.id}-${h.span[0]}`,
@@ -58,13 +70,13 @@ function ruleCandidates(text: string, pack: Pack, lexicon: LexEntry[]): Candidat
   return cands;
 }
 
-const rank = (v: Verified) => (v.status === "confirmed" ? 0 : 4) + (v.entry ? 2 : 0) + (v.source === "llm" ? 0 : 1);
+const rank = (v: Verified) => (v.status === "confirmed" ? 0 : 4) + (v.entry ? 2 : 0) + (v.source === "llm" ? 0 : 1) + (v.loose ? 2 : 0);
 
 export async function analyze(text: string, opts: AnalyzeOptions = {}): Promise<AnalyzeResponse> {
   const allPacks = opts.packs ?? PACKS;
   const forced = opts.packId ? allPacks.find((p) => p.id === opts.packId) : undefined;
   const packs = forced ? [forced] : allPacks;
-  const lexicon = opts.lexicon ?? LEXICON;
+  const lexicon = opts.lexicon ?? (opts.mixed || detectLanguages(text).length ? [...LEXICON, ...MULTI_LEXICON] : LEXICON);
 
   let llmOut: Awaited<ReturnType<LlmFn>> | null = null;
   if (opts.llm) {

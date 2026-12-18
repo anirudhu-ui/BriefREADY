@@ -63,8 +63,11 @@ export function timeVagueness(quote: string): string | undefined {
 }
 
 const UNIT =
-  /\b(?:pages?|screens?|days?|weeks?|months?|years?|hours?|minutes?|users?|items?|products?|posts?|words?|seconds?|revisions?|rounds?|versions?|concepts?|options?|logos?|videos?|reels?|articles?|rupees|dollars|bucks|usd|inr|rs|euros?|lakhs?|lacs?|crores?|thousand|million|am|pm|jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)\b|[₹$€£%]|\d\s?(?:k|m|l|cr)\b/i;
-export const numberWithoutUnit = (q: string): boolean => /\d/.test(q) && !UNIT.test(q);
+  /\b(?:pages?|screens?|days?|weeks?|months?|years?|hours?|minutes?|users?|items?|products?|posts?|words?|seconds?|revisions?|rounds?|versions?|concepts?|options?|logos?|videos?|reels?|articles?|newsletters?|emails?|captions?|pieces?|slides?|stories|rupees|dollars|bucks|usd|inr|rs|euros?|lakhs?|lacs?|crores?|thousand|million|am|pm|jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)\b|[₹$€£%]|\d\s?(?:k|m|l|cr)\b/i;
+export const numberWithoutUnit = (q: string): boolean => !LOCAL_UNIT.test(q) && (/\d/.test(q) && !UNIT.test(q));
+// Hindi and Telugu unit words (native and Latin script), so "5 पेज" or "20 hazaar" counts as having a unit
+const LOCAL_UNIT = /पेज|रुपय|रुपए|हज़ार|हजार|लाख|दिन|हफ्त|महीन|పేజీ|రూపాయ|వేల|లక్ష|రోజు|వారా|నెల|\b(?:rupaye|rupayalu|hazaar|hazar|din|hafte|mahine|vela|velu|rojulu|vaaralu|nelalu)\b/i;
+
 export const APPROX = /\b(?:around|approx\.?|approximately|roughly|nearly|almost|ish)\b|\babout\b(?=\s*(?:₹|rs\.?|inr|\$|€|£)?\s*(?:\d|(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|fifty|hundred|half|next|this|end|mid|diwali|eid|holi|christmas|new year)\b))|~/i;
 
 // ---- lexicon ------------------------------------------------------------
@@ -78,7 +81,7 @@ export function compileLexicon(lex: LexEntry[]): CompiledLex[] {
   if (hit) return hit;
   const out = lex.map((entry) => {
     const src = entry.pattern ?? "\\b(?:" + (entry.terms ?? []).map(esc).join("|") + ")\\b";
-    return { entry, re: new RegExp(src, "giu") };
+    return { entry, re: src.startsWith("(?cs)") ? new RegExp(src.slice(5), "gu") : new RegExp(src, "giu") };
   });
   lexCache.set(lex, out);
   return out;
@@ -98,13 +101,16 @@ const HEDGE = "(?:around|about|approx\\.?|approximately|roughly|nearly|almost|un
 const CUR = "(?:₹|rs\\.?|inr|\\$|usd|€|eur|£|gbp)";
 const NUM = "\\d[\\d,]*(?:\\.\\d+)?";
 const SUF = "(?:\\s?(?:k|lakhs?|lacs?|l|m|mn|million|crores?|cr|thousand)\\b)?";
+// Hindi and Telugu amounts: "30 velu" is 30,000 and "20 हज़ार" is 20,000
+const MAG = "(?:hazaar|hazar|hajar|velu|vela|veyyi|lakhs?|lacs?|crores?|ह(?:\\u095B|\\u091C\\u093C|\\u091C)ार|लाख|करोड़|వేలు|వేల|లక్షలు|లక్ష|కోట్లు)(?![\\p{L}\\p{M}])";
+const MONEY_L = `(?:${HEDGE})?${NUM}\\s?${MAG}`;
 const MONEY_A = `(?:${HEDGE})?${CUR}\\s?${NUM}${SUF}`;
-const MONEY_C = `\\bbudget(?:\\s+(?:is|of|will be|:))?\\s*${NUM}(?!\\d|[,.]\\d|\\s?(?:k|lakhs?|lacs?|l|m|mn|million|crores?|cr|thousand|rupees|dollars|bucks|usd|inr|euros?|days?|weeks?|pages?|months?)\\b)`;
+const MONEY_C = `\\b(?:budget|pay|paying|spend)(?:\\s+(?:is|of|will be|:))?\\s*${NUM}(?!\\d|[,.]\\d|\\s?${MAG}|\\s?(?:k|lakhs?|lacs?|l|m|mn|million|crores?|cr|thousand|rupees|dollars|bucks|usd|inr|euros?|days?|weeks?|pages?|months?)\\b)`;
 const MONEY_R = `(?:${HEDGE})?(?:${CUR}\\s?)?${NUM}${SUF}\\s*(?:to|-|–|and)\\s*(?:${CUR}\\s?)?${NUM}${SUF}`;
 const MONEY_B = `(?:${HEDGE})?${NUM}\\s?(?:k|lakhs?|lacs?|thousand|rupees|dollars|bucks|usd|inr|euros?)\\b`;
-const HAS_CURRENCY = /[₹$€£]|\d\s?(?:k|lakhs?|lacs?|l|m|mn|million|crores?|cr|thousand)\b|\b(?:rs|inr|usd|eur|gbp|rupees|dollars|bucks)\b/i;
+const HAS_CURRENCY = /[₹$€£]|\d\s?(?:hazaar|hazar|hajar|velu|vela|veyyi|हज़ार|हजार|लाख|వేలు|వేల|లక్ష)|\d\s?(?:k|lakhs?|lacs?|l|m|mn|million|crores?|cr|thousand)\b|\b(?:rs|inr|usd|eur|gbp|rupees|dollars|bucks)\b/i;
 const RESP =
-  "\\b(?:i['’]?ll|i will|i can|we['’]?ll|we will|we can|you(?:['’]?ll| will| can| should)|i(?:['’]ve| have)|we(?:['’]ve| have))\\s+(?:send|provide|share|give|supply|write|design|handle|create|upload|take care of|bring|get|have|do|ready)\\b[^.!?\\n,;]{0,60}";
+  "\\b(?:(?:i['’]?ll|i will|i can|we['’]?ll|we will|we can|i(?:['’]ve| have)|we(?:['’]ve| have))\\s+(?:send|provide|share|give|supply|write|design|handle|create|upload|take care of|bring|get|have|do|ready)|you(?:['’]?ll| will| can| should)\\s+(?:send|provide|share|give|supply|write|design|handle|create|upload|take care of))\\b(?:(?!\\s+(?:by|before|until|within|on)\\b)[^.!?\\n,;]){0,60}";
 
 export interface ScanResult {
   sentences: [number, number][];
@@ -152,6 +158,7 @@ export function scan(text: string, lexicon: LexEntry[]): ScanResult {
   }
   run(MONEY_A, "money");
   run(MONEY_B, "money");
+  run(MONEY_L, "money");
   run(MONEY_C, "money");
   run(RESP, "responsibility");
 
@@ -183,7 +190,8 @@ export function matchPatterns(text: string, sentences: [number, number][], patte
   for (const src of patterns) {
     let re: RegExp;
     try {
-      re = new RegExp(src, "giu");
+      // a pattern that starts with (?cs) is case-sensitive, so it can tell "like Apple" from "like fast"
+      re = src.startsWith("(?cs)") ? new RegExp(src.slice(5), "gu") : new RegExp(src, "giu");
     } catch {
       continue;
     }

@@ -1,0 +1,3882 @@
+[
+ {
+  "id": "adp-website-01",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-01",
+  "slot": "pages",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-01",
+  "slot": "client_provides",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-01",
+  "slot": "budget",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-01",
+  "slot": "deadline",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-01",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-01",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-01",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-01",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-01",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-01",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-01",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-01",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-01",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "pages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "deadline",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-02",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "client_provides",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "pages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "approver",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-03",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "client_provides",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "pages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-04",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "features",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "client_provides",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "pages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "client_business",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-05",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "client_provides",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "pages",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "deadline",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-06",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "client_provides",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "pages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-07",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "pages",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "client_provides",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-08",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "pages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-09",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "deliverable",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "client_provides",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "pages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "client_business",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "updates",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-10",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "features",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "pages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "deadline",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "client_business",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "approver",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-11",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "client_provides",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "pages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-12",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "client_provides",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "budget",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "pages",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "deadline",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-13",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "pages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "approver",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-website-14",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "deliverable",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "platforms",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "users",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "accounts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "integrations",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-01",
+  "slot": "stores",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "platforms",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "features",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "budget",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "deadline",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "users",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "accounts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "integrations",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-02",
+  "slot": "stores",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "platforms",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "client_provides",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "client_business",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "users",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "accounts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "integrations",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-03",
+  "slot": "stores",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "features",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "platforms",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "budget",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "deadline",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "users",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "integrations",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "accounts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-04",
+  "slot": "stores",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "platforms",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "users",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "accounts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "integrations",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-05",
+  "slot": "stores",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "deliverable",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "features",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "platforms",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "users",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "accounts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "integrations",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-06",
+  "slot": "stores",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "platforms",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "features",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "users",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "integrations",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "accounts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-07",
+  "slot": "stores",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "platforms",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "users",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "client_business",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "accounts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "integrations",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "references",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-08",
+  "slot": "stores",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "features",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "platforms",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "users",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "accounts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "integrations",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-09",
+  "slot": "stores",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "platforms",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "features",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "deadline",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "users",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "accounts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "integrations",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-app-10",
+  "slot": "stores",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "concepts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "usage",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "files",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "colours",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "references",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-01",
+  "slot": "ownership",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "deliverable",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "client_provides",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "concepts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "files",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "colours",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "usage",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-02",
+  "slot": "ownership",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "client_provides",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "concepts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "deadline",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "usage",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "files",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "colours",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-03",
+  "slot": "ownership",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "concepts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "usage",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "files",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "colours",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-04",
+  "slot": "ownership",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "client_provides",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "concepts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "usage",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "client_business",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "files",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "colours",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-05",
+  "slot": "ownership",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "concepts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "deadline",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "files",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "colours",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "usage",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "references",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-06",
+  "slot": "ownership",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "client_provides",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "concepts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "usage",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "files",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "colours",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-07",
+  "slot": "ownership",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "concepts",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "usage",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "colours",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "files",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-branding-08",
+  "slot": "ownership",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-01",
+  "slot": "format",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-01",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-01",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-01",
+  "slot": "footage",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-01",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-01",
+  "slot": "length",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-01",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-01",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-01",
+  "slot": "script",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-01",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-01",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-01",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-02",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-02",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-02",
+  "slot": "length",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-02",
+  "slot": "format",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-02",
+  "slot": "footage",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-02",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-02",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-02",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-02",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-02",
+  "slot": "script",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-02",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-02",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-03",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-03",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-03",
+  "slot": "length",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-03",
+  "slot": "format",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-03",
+  "slot": "footage",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-03",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-03",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-03",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-03",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-03",
+  "slot": "script",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-03",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-03",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-04",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-04",
+  "slot": "format",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-04",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-04",
+  "slot": "length",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-04",
+  "slot": "footage",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-04",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-04",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-04",
+  "slot": "client_business",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-04",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-04",
+  "slot": "script",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-04",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-04",
+  "slot": "references",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-05",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-05",
+  "slot": "goal",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-05",
+  "slot": "scope",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-05",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-05",
+  "slot": "deadline",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-05",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-05",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-05",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-05",
+  "slot": "audience",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-05",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-05",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-05",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-06",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-06",
+  "slot": "format",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-06",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-06",
+  "slot": "length",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-06",
+  "slot": "footage",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-06",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-06",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-06",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-06",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-06",
+  "slot": "script",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-06",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-06",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-07",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-07",
+  "slot": "format",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-07",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-07",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-07",
+  "slot": "length",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-07",
+  "slot": "footage",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-07",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-07",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-07",
+  "slot": "visual_style",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-07",
+  "slot": "script",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-07",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-07",
+  "slot": "references",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-08",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-08",
+  "slot": "format",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-08",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-08",
+  "slot": "footage",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-video-08",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-08",
+  "slot": "length",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-08",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-08",
+  "slot": "client_business",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-video-08",
+  "slot": "script",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-08",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-08",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-video-08",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-01",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-01",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-01",
+  "slot": "word_count",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-01",
+  "slot": "budget",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-01",
+  "slot": "quantity",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-01",
+  "slot": "topic",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-01",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-01",
+  "slot": "client_business",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-01",
+  "slot": "audience",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-01",
+  "slot": "tone",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-01",
+  "slot": "sources",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-01",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-01",
+  "slot": "seo",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-02",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-02",
+  "slot": "topic",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-02",
+  "slot": "word_count",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-02",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-02",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-02",
+  "slot": "quantity",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-02",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-02",
+  "slot": "tone",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-02",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-02",
+  "slot": "audience",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-02",
+  "slot": "sources",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-02",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-02",
+  "slot": "seo",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-03",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-03",
+  "slot": "topic",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-03",
+  "slot": "quantity",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-03",
+  "slot": "word_count",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-03",
+  "slot": "deadline",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-03",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-03",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-03",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-03",
+  "slot": "audience",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-03",
+  "slot": "tone",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-03",
+  "slot": "sources",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-03",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-03",
+  "slot": "seo",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-04",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-04",
+  "slot": "quantity",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-04",
+  "slot": "word_count",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-04",
+  "slot": "topic",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-04",
+  "slot": "deadline",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-04",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-04",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-04",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-04",
+  "slot": "tone",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-04",
+  "slot": "audience",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-04",
+  "slot": "sources",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-04",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-04",
+  "slot": "seo",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-05",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-05",
+  "slot": "topic",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-05",
+  "slot": "word_count",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-05",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-05",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-05",
+  "slot": "quantity",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-05",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-05",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-05",
+  "slot": "tone",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-05",
+  "slot": "audience",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-05",
+  "slot": "sources",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-05",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-05",
+  "slot": "seo",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-06",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-06",
+  "slot": "quantity",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-06",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-06",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-06",
+  "slot": "word_count",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-06",
+  "slot": "topic",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-06",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-06",
+  "slot": "client_business",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-06",
+  "slot": "tone",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-06",
+  "slot": "audience",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-06",
+  "slot": "sources",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-06",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-06",
+  "slot": "seo",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-07",
+  "slot": "quantity",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-07",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-07",
+  "slot": "word_count",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-07",
+  "slot": "topic",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-07",
+  "slot": "budget",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-07",
+  "slot": "deadline",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-07",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-07",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-07",
+  "slot": "tone",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-07",
+  "slot": "revisions",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-07",
+  "slot": "audience",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-07",
+  "slot": "sources",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-07",
+  "slot": "seo",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-08",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-08",
+  "slot": "topic",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-08",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-08",
+  "slot": "word_count",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-08",
+  "slot": "quantity",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-08",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-08",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-08",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-content-08",
+  "slot": "tone",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-content-08",
+  "slot": "audience",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-08",
+  "slot": "sources",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-08",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-content-08",
+  "slot": "seo",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "pages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "client_business",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-01",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-02",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-automation-02",
+  "slot": "input",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-02",
+  "slot": "frequency",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-02",
+  "slot": "output",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-02",
+  "slot": "access",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-02",
+  "slot": "deadline",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-02",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-02",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-02",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-automation-02",
+  "slot": "volume",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-02",
+  "slot": "edge_cases",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-02",
+  "slot": "tools",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-02",
+  "slot": "maintenance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-03",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-automation-03",
+  "slot": "frequency",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-03",
+  "slot": "input",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-automation-03",
+  "slot": "output",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-03",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-03",
+  "slot": "access",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-03",
+  "slot": "deadline",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-03",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-03",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-automation-03",
+  "slot": "tools",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-automation-03",
+  "slot": "volume",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-03",
+  "slot": "edge_cases",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-03",
+  "slot": "maintenance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-04",
+  "slot": "input",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-automation-04",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-04",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-automation-04",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-04",
+  "slot": "output",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-04",
+  "slot": "frequency",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-04",
+  "slot": "access",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-04",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-04",
+  "slot": "edge_cases",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-04",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-automation-04",
+  "slot": "volume",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-04",
+  "slot": "tools",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-04",
+  "slot": "maintenance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "features",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "pages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "client_business",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "visual_style",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "domain_hosting",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "updates",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-05",
+  "slot": "languages",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-06",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-06",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-automation-06",
+  "slot": "input",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-06",
+  "slot": "output",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-06",
+  "slot": "budget",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-06",
+  "slot": "frequency",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-06",
+  "slot": "access",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-06",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-06",
+  "slot": "tools",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-automation-06",
+  "slot": "client_business",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-06",
+  "slot": "volume",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-06",
+  "slot": "edge_cases",
+  "status": "missing"
+ },
+ {
+  "id": "adp-automation-06",
+  "slot": "maintenance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-01",
+  "slot": "deliverable",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-generic-01",
+  "slot": "scope",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-generic-01",
+  "slot": "goal",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-01",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-01",
+  "slot": "deadline",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-01",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-01",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-01",
+  "slot": "client_business",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-generic-01",
+  "slot": "audience",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-01",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-01",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-01",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-02",
+  "slot": "deliverable",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-generic-02",
+  "slot": "goal",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-generic-02",
+  "slot": "scope",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-generic-02",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-02",
+  "slot": "deadline",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-02",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-02",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-02",
+  "slot": "client_business",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-generic-02",
+  "slot": "audience",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-02",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-02",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-02",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-03",
+  "slot": "deliverable",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-generic-03",
+  "slot": "scope",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-generic-03",
+  "slot": "goal",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-03",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-03",
+  "slot": "deadline",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-03",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-03",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-03",
+  "slot": "client_business",
+  "status": "confirmed"
+ },
+ {
+  "id": "adp-generic-03",
+  "slot": "audience",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-03",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-03",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-03",
+  "slot": "references",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-04",
+  "slot": "deliverable",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-generic-04",
+  "slot": "scope",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-generic-04",
+  "slot": "deadline",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-generic-04",
+  "slot": "goal",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-04",
+  "slot": "client_provides",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-04",
+  "slot": "budget",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-04",
+  "slot": "acceptance",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-04",
+  "slot": "client_business",
+  "status": "unclear"
+ },
+ {
+  "id": "adp-generic-04",
+  "slot": "audience",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-04",
+  "slot": "approver",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-04",
+  "slot": "revisions",
+  "status": "missing"
+ },
+ {
+  "id": "adp-generic-04",
+  "slot": "references",
+  "status": "missing"
+ }
+]

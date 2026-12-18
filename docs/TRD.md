@@ -173,6 +173,9 @@ Merge questions on the same topic, sort by score, cap at 7, assign P1 to P3.
 
 - `lexicon.json`: `{ terms: string[], why: string, question: string }[]` (modern, quickly, simple, cheap, professional, "like Amazon", a few, secure/scalable/fast, and so on).
 - `packs/*.json`: `{ id, detectKeywords, slots: { slot, label, priority, question, patterns? }[] }` for Website, App, Logo/branding, Video/graphics, Content/writing, Automation/data, Generic.
+  - `patterns`: a match is a firm mention (still passed through the vague/hedge gates). A pattern that starts with `(?cs)` is case-sensitive (used to tell "like Apple" from "like fast").
+  - `vaguePatterns`: a match means the client touched the point but left it open ("not sure what pages", "before the monsoon"). A firm match for the same slot always wins; these are slot-specific so they cannot demote unrelated confirmed quotes the way a global lexicon entry would.
+  - `stable`: a plain fact (who the client is, what is delivered, who approves); a hedge elsewhere in the clause ("hoping you can…") does not demote it. Words inside the quote itself still do.
 
 ## 8. Basic mode (rules only)
 

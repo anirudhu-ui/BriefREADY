@@ -35,8 +35,16 @@
       "question": "What is the business or organisation, and who are its customers?",
       "patterns": [
         "\\b(?:we|i)\\s+(?:run|own|manage|started|founded|operate)\\s+(?:a|an|the)?\\s*[^.!?\\n,]{3,60}?(?=\\s+(?:and|but|so|because|that|who)\\b|[,.!?\\n]|$)",
-        "\\bour\\s+(?:cafe|café|shop|store|company|startup|business|restaurant|clinic|studio|agency|firm|brand|school|ngo)\\b[^.!?\\n]{0,40}"
-      ]
+        "\\bour\\s+(?:cafe|café|shop|store|company|startup|business|restaurant|clinic|studio|agency|firm|brand|school|ngo)\\b[^.!?\\n]{0,40}",
+        "\\b(?:my|our|a|an|this|that)\\s+(?:(?!(?:for|to|and|with|that|of|in|on|at|from|by|but|or|so)\\b)[\\w'’-]+\\s+){0,4}(?<!online\\s)(?<!packaging\\s)(?:cafe|café|[a-z]*shop|store|boutique|bakery|business|company|startup|firm|agency|studio|academy|college|school|university|institute|clinic|hospital|restaurant|hotel|resort|kitchen|warehouse|factory|label|line|salon|gym|ngo|charity|foundation|center|centre|consultancy|practice|blog|series|rescue group|pharmacy|spa|brewery|hostel|farm|garage|lab|library|nursery|bistro|diner|pub|club|collective|cooperative|association|society)\\b(?:\\s+(?:cafe|café|[a-z]*shop|store|boutique|bakery|business|company|startup|firm|agency|studio|academy|college|school|university|institute|clinic|hospital|restaurant|hotel|resort|kitchen|warehouse|factory|label|line|salon|gym|ngo|charity|foundation|center|centre|consultancy|practice|blog|series|rescue group|pharmacy|spa|brewery|hostel|farm|garage|lab|library|nursery|bistro|diner|pub|club|collective|cooperative|association|society)\\b)*(?!\\s+(?:channel|posts?|sections?|pages?|articles?|feed))(?:\\s+in\\s+[a-z]{3,}\\b)?",
+        "\\b(?:my|our|a|an|this|that)\\s+(?:(?!(?:for|to|and|with|that|of|in|on|at|from|by|but|or|so)\\b)[\\w'’-]+\\s+){0,3}(?:housing|villa|hotel|construction|building|real estate|resort)\\s+project\\b(?:\\s+in\\s+[a-z]{3,}\\b)?",
+        "\\b(?:my|our)\\s+(?:e-?commerce|sales|marketing|design|support|operations|engineering|product)\\s+team\\b"
+      ],
+      "vaguePatterns": [
+        "\\b(?:my|our|the)\\s+(?:(?!(?:for|to|and|with|that|of|in|on|at|from|by|but|or|so)\\b)[\\w'’-]+\\s+){0,2}(?:brand|channel|page|art|event|fest|retreat|group|gallery|youtube video)\\b(?!\\s+(?:kit|identity|guidelines|book|colou?rs?))(?:\\s+in\\s+[a-z]{3,}\\b)?",
+        "\\b(?:a|an)\\s+(?:community|neighbou?rhood)\\s+group\\b"
+      ],
+      "stable": true
     },
     {
       "slot": "deliverable",
@@ -46,7 +54,8 @@
       "patterns": [
         "\\b(?:video|reels?|poster|thumbnails?|animation|promo|explainer|shorts?|banner|graphics)\\b"
       ],
-      "deliverable": true
+      "deliverable": true,
+      "stable": true
     },
     {
       "slot": "length",
@@ -55,6 +64,11 @@
       "question": "How long should it be?",
       "patterns": [
         "\\b\\d+\\s*(?:seconds?|secs?|minutes?|mins?)\\b"
+      ],
+      "vaguePatterns": [
+        "\\b(?:not (?:yet )?(?:sure|decided|final(?:i[sz]ed)?|certain)|unsure|undecided|haven['’]?t (?:decided|listed|finali[sz]ed|figured|sorted)|don['’]?t know|no idea|still deciding|tbd|to be decided|figuring out)\\b[^.!?\\n]{0,50}\\b(?:length|how long|minutes?|seconds?)\\b[^.!?\\n,]{0,25}",
+        "\\b(?:length|how long|minutes?|seconds?)\\b[^.!?\\n]{0,40}\\b(?:not (?:yet )?(?:sure|decided|final(?:i[sz]ed)?|certain)|unsure|undecided|haven['’]?t (?:decided|listed|finali[sz]ed|figured|sorted)|don['’]?t know|no idea|still deciding|tbd|to be decided|figuring out)\\b[^.!?\\n,]{0,15}",
+        "\\b(?:maybe|around|about|roughly)\\s+(?:a|an|one|\\d+)\\s*(?:minutes?|mins?|seconds?|secs?)\\b[^.!?\\n,]{0,12}"
       ]
     },
     {
@@ -63,7 +77,12 @@
       "priority": 1,
       "question": "Where will it be posted, and in what shape (vertical, square, wide)?",
       "patterns": [
-        "\\b(?:instagram|youtube|facebook|tiktok|linkedin|whatsapp|tv|reels?|shorts|vertical|square|1080p|4k)\\b"
+        "(?<!viral\\s)\\b(?:instagram|youtube|facebook|tiktok|linkedin|whatsapp|tv|reels?|shorts|vertical|square|1080p|4k)\\b"
+      ],
+      "vaguePatterns": [
+        "\\b(?:not (?:yet )?(?:sure|decided|final(?:i[sz]ed)?|certain)|unsure|undecided|haven['’]?t (?:decided|listed|finali[sz]ed|figured|sorted)|don['’]?t know|no idea|still deciding|tbd|to be decided|figuring out)\\b[^.!?\\n]{0,50}\\b(?:format|platform)\\b[^.!?\\n,]{0,25}",
+        "\\b(?:format|platform)\\b[^.!?\\n]{0,40}\\b(?:not (?:yet )?(?:sure|decided|final(?:i[sz]ed)?|certain)|unsure|undecided|haven['’]?t (?:decided|listed|finali[sz]ed|figured|sorted)|don['’]?t know|no idea|still deciding|tbd|to be decided|figuring out)\\b[^.!?\\n,]{0,15}",
+        "\\bviral reel\\b|\\bpost on social\\b|\\b(?:my|our)\\s+(?:\\w+\\s+)?channel\\b"
       ]
     },
     {
@@ -72,7 +91,10 @@
       "priority": 2,
       "question": "Is there a script, or should we write one?",
       "patterns": [
-        "\\b(?:script|voice-?over|voiceover|captions?|subtitles?)\\b[^.!?\\n]{0,30}"
+        "(?<!have a\\s)(?<!have any\\s)(?<!no\\s)\\b(?:script|voice-?over|voiceover|captions?|subtitles?)\\b[^.!?\\n]{0,30}"
+      ],
+      "vaguePatterns": [
+        "\\b(?:don['’]?t|do not|no)\\s+(?:have\\s+)?(?:a\\s+|any\\s+)?script\\b[^.!?\\n,]{0,20}"
       ]
     },
     {
@@ -85,6 +107,10 @@
       ],
       "patterns": [
         "\\b(?:footage|raw clips?|photos?|music|voice-?over)\\b[^.!?\\n]{0,30}"
+      ],
+      "vaguePatterns": [
+        "\\b(?:not (?:yet )?(?:sure|decided|final(?:i[sz]ed)?|certain)|unsure|undecided|haven['’]?t (?:decided|listed|finali[sz]ed|figured|sorted)|don['’]?t know|no idea|still deciding|tbd|to be decided|figuring out)\\b[^.!?\\n]{0,50}\\b(?:footage|raw|renders?|photos?|clips)\\b[^.!?\\n,]{0,25}",
+        "\\b(?:footage|raw|renders?|photos?|clips)\\b[^.!?\\n]{0,40}\\b(?:not (?:yet )?(?:sure|decided|final(?:i[sz]ed)?|certain)|unsure|undecided|haven['’]?t (?:decided|listed|finali[sz]ed|figured|sorted)|don['’]?t know|no idea|still deciding|tbd|to be decided|figuring out)\\b[^.!?\\n,]{0,15}"
       ]
     },
     {
@@ -95,13 +121,23 @@
       "patterns": [
         "\\bbrand (?:colou?rs?|guidelines)\\b[^.!?\\n]{0,30}",
         "\\b(?:dark mode|light theme|dark theme)\\b"
+      ],
+      "vaguePatterns": [
+        "\\b(?:high-?energy|energetic|punchy|luxe|luxurious|luxury|earthy|bold|vibrant|elegant|fancy|aesthetic|prestigious|polished|amazing)\\b[^.!?\\n,]{0,20}"
       ]
     },
     {
       "slot": "references",
       "label": "Reference examples",
       "priority": 3,
-      "question": "Can you share two or three examples you like?"
+      "question": "Can you share two or three examples you like?",
+      "patterns": [
+        "(?cs)\\b(?:like|similar to|inspired by)\\s+(?:the\\s+)?[\"“‘']?[A-Z][\\w.&-]*[\"”’']?(?:\\s+[A-Z][\\w.&-]*)?(?:['’]s(?:\\s+style)?)?(?:\\s+but\\s+(?:for\\s+[a-z]+|[a-z]+))?",
+        "(?cs)\\b(?:feel|look|vibe)s?\\s+(?:very\\s+|totally\\s+)?[\"“‘'][A-Z][\\w.&-]*[\"”’'](?:\\s+but\\s+for\\s+[a-z]+)?"
+      ],
+      "vaguePatterns": [
+        "\\b(?:like|similar to|inspired by)\\s+(?:the|that|those|this|one|some)\\b[^.!?\\n,]{0,50}"
+      ]
     },
     {
       "slot": "revisions",
@@ -120,6 +156,14 @@
       "kinds": [
         "date",
         "duration"
+      ],
+      "vaguePatterns": [
+        "\\bby the time\\b[^.!?\\n,]{3,50}",
+        "\\bbefore\\s+(?:(?:the|next|this|our)\\s+)*(?:monsoon|festive|festival|diwali|eid|holi|christmas|new year|launch|holiday|season|summer|winter|wedding|exams?|term|semester)\\b[^.!?\\n,]{0,30}",
+        "\\bsoon-?ish\\b|\\bfast\\b",
+        "\\bno (?:real |strict |fixed |exact )?deadline\\b[^.!?\\n,]{0,40}",
+        "\\b(?:haven['’]?t|not) (?:fixed|decided|sure)\\b[^.!?\\n]{0,20}\\b(?:date|when|deadline)\\b",
+        "\\b(?:approx\\w*|around|about|roughly)\\s+(?:a\\s+|an\\s+|one\\s+|two\\s+|three\\s+|four\\s+|five\\s+|six\\s+|\\d+\\s+)(?:day|week|month)s?\\b"
       ]
     },
     {
@@ -129,6 +173,15 @@
       "question": "What is the budget for this project, as a firm number or range?",
       "kinds": [
         "money"
+      ],
+      "vaguePatterns": [
+        "\\b(?:haven['’]?t|have not|not|don['’]?t|do not|didn['’]?t|still)\\s+(?:\\w+\\s+){0,3}?(?:decided|sure|finali[sz]ed|fixed|approved|set|know|figuring)\\b[^.!?\\n]{0,40}\\bbudget\\b[^.!?\\n,]{0,30}",
+        "\\bbudget\\b[^.!?\\n]{0,50}\\b(?:not (?:yet )?(?:decided|final\\w*|set|fixed|sure)|flexible|negotiable|open to negotiation|depends?|depending|loose|tbd|to be decided)\\b[^.!?\\n,]{0,20}",
+        "\\bnot sure\\b[^.!?\\n]{0,40}\\bbudget\\b[^.!?\\n,]{0,30}",
+        "\\b(?:open to|up for)\\s+negotiation\\b|\\bnegotiable\\b",
+        "\\b(?:a few|couple of|few)\\s+(?:hundred|thousand)\\s+(?:dollars|rupees|bucks|usd|inr)\\b",
+        "\\bworth the (?:cost|price|money)\\b",
+        "\\bbudget\\b[^.!?\\n]{0,20}\\d[\\d,]*(?:\\s*(?:-|to)\\s*\\d[\\d,]*)?"
       ]
     },
     {

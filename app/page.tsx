@@ -1,10 +1,12 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import type { AnalyzeResponse, Change, ChecklistEntry, Item, Status } from "@/lib/engine";
+import type { AnalyzeResponse, Change, ChecklistEntry, Item, PickChoice, ShortPick, Status } from "@/lib/engine";
 import { briefToMarkdown, briefToText, briefToWhatsApp, buildView, questionsToText } from "@/lib/engine/derive";
 import { applyAll, applyChange, compareFollowUp } from "@/lib/engine/followup";
+import { choiceToChange, resolveShortReply } from "@/lib/engine/shortreply";
+import type { BriefVersion } from "@/lib/engine/versions";
 import { changeStatus, setValue } from "@/lib/engine/edit";
-import { PACKS } from "@/data";
+import { LEXICON, PACKS } from "@/data";
 import { MAX_INPUT_CHARS } from "@/lib/config";
 import { SAMPLE_REQUEST } from "@/lib/sample";
 import { HighlightedText } from "@/components/HighlightedText";
@@ -14,6 +16,12 @@ import { ExportDialog } from "@/components/ExportDialog";
 import { ParticleGlobe } from "@/components/ParticleGlobe";
 import { StoryStrip } from "@/components/StoryStrip";
 import { FollowUp } from "@/components/FollowUp";
+import { VoiceNote } from "@/components/VoiceNote";
+import { VersionHistory } from "@/components/VersionHistory";
+import { ApprovalLink } from "@/components/ApprovalLink";
+import { TemplateBar } from "@/components/TemplateBar";
+import { forgetTemplate, loadTemplates, saveTemplate } from "@/lib/templates";
+import { TranslatedBrief } from "@/components/TranslatedBrief";
 import { encodeShare } from "@/lib/share";
 import { StatusIcon, tagOf } from "@/components/Status";
 
@@ -47,10 +55,18 @@ export default function Home() {
   const origin = useSyncExternalStore(() => () => {}, () => window.location.origin, () => "");
   const [replyBusy, setReplyBusy] = useState(false);
   const [replyError, setReplyError] = useState<string | null>(null);
+  const [pick, setPick] = useState<ShortPick | null>(null);
+  const [unmatched, setUnmatched] = useState<number[]>([]);
+  const [versions, setVersions] = useState<BriefVersion[]>([]);
+  const [tplTick, setTplTick] = useState(0);
+  const [tplMsg, setTplMsg] = useState("");
 
   useEffect(() => {
     if (dark !== null) document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [dark]);
+  useEffect(() => {
+    if (phase === "result") document.getElementById("orig-h")?.focus();
+  }, [phase]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSelected(null);
     window.addEventListener("keydown", onKey);
@@ -60,6 +76,7 @@ export default function Home() {
   const pack = useMemo(() => PACKS.find((p) => p.id === data?.pack) ?? PACKS[PACKS.length - 1], [data]);
   const view = useMemo(() => buildView(items, pack), [items, pack]);
   const tags = useMemo(() => new Map(items.map((it, i) => [it.id, tagOf(i, it.status)])), [items]);
+  const template = useMemo(() => loadTemplates()[pack.id], [pack.id, tplTick]); // eslint-disable-line react-hooks/exhaustive-deps
   const checklist = useMemo(() => [...view.checklist.filter((c) => !removed.has(c.id)), ...extras], [view.checklist, removed, extras]);
 
   const analyse = useCallback(async (input: string) => {
@@ -80,6 +97,10 @@ export default function Home() {
       const r = body as AnalyzeResponse;
       setData(r);
       setItems(r.items);
+      setVersions([{ id: "v0", label: "First analysis", rows: buildView(r.items, PACKS.find((p) => p.id === r.pack) ?? PACKS[PACKS.length - 1]).brief }]);
+      setPick(null);
+      setUnmatched([]);
+      setTplMsg("");
       setAnalysed(input);
       setSelected(null);
       setRemoved(new Set());
@@ -112,29 +133,45 @@ export default function Home() {
     if (it) setItems((cur) => setValue(cur, it.id, v));
   };
 
+  const snap = (label: string, next: Item[]) => setVersions((v) => [...v, { id: `v${v.length}`, label, rows: buildView(next, pack).brief }]);
   const checkReply = async () => {
     if (!reply.trim() || !data) return;
     if (reply.length > MAX_INPUT_CHARS) return setReplyError(ERRORS.too_long);
     setReplyBusy(true);
     setReplyError(null);
+    setPick(null);
+    setUnmatched([]);
+    // keep earlier replies in the text so earlier highlights stay valid; shift this reply's offsets past them
+    const prefix = replyAll ? `${replyAll}\n\n` : "";
+    const off = Array.from(prefix).length;
+    const shift = (s: [number, number]): [number, number] => [s[0] + off, s[1] + off];
     try {
-      const res = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: reply, pack: data.pack }) });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setReplyError(ERRORS[body.error as string] ?? "Something went wrong on our side. Your reply is kept: try again.");
-        return;
+      // short replies ("1. 15 March", "yes", "the second one") are matched against the questions first
+      const sr = resolveShortReply(reply, view.questions, items, LEXICON);
+      const shortChanges = sr.changes.map((c) => ({ ...c, span: shift(c.span) }));
+      const numberedOnly = reply.split(/\n/).every((l) => !l.trim() || /^\s*(?:q(?:uestion)?\s*)?\d{1,2}\s*[.):\-–]/i.test(l));
+      let found: Change[] = shortChanges;
+      if (sr.pick || (shortChanges.length && numberedOnly)) {
+        if (sr.pick) setPick({ ...sr.pick, span: shift(sr.pick.span) });
+      } else {
+        const res = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: reply, pack: data.pack }) });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok && !shortChanges.length) {
+          setReplyError(ERRORS[body.error as string] ?? "Something went wrong on our side. Your reply is kept: try again.");
+          return;
+        }
+        if (res.ok) {
+          const r = body as AnalyzeResponse;
+          const shifted = r.items.map((it) => ({ ...it, span: it.span && shift(it.span), more: it.more?.map((m) => ({ ...m, span: shift(m.span) })) }));
+          const seen = new Set(shortChanges.map((c) => `${c.slot}|${c.quote.toLowerCase()}`));
+          found = [...shortChanges, ...compareFollowUp(items, shifted).filter((c) => !seen.has(`${c.slot}|${c.quote.toLowerCase()}`))];
+        }
       }
-      const r = body as AnalyzeResponse;
-      // keep earlier replies in the text so earlier highlights stay valid; shift this reply's offsets past them
-      const prefix = replyAll ? `${replyAll}\n\n` : "";
-      const off = Array.from(prefix).length;
-      const shift = (s: [number, number]): [number, number] => [s[0] + off, s[1] + off];
-      const shifted = r.items.map((it) => ({ ...it, span: it.span && shift(it.span), more: it.more?.map((m) => ({ ...m, span: shift(m.span) })) }));
-      const found = compareFollowUp(items, shifted);
+      setUnmatched(sr.unmatched);
       setChanges(found);
       setReplyAll(prefix + reply);
       setReply("");
-      setAnnounce(found.length ? `Reply checked: ${found.length} point${found.length === 1 ? "" : "s"} to review.` : "Reply checked: nothing changes the brief.");
+      setAnnounce(sr.pick ? "Short reply: choose which question it answers." : found.length ? `Reply checked: ${found.length} point${found.length === 1 ? "" : "s"} to review.` : "Reply checked: nothing changes the brief.");
     } catch {
       setReplyError("Could not reach the server. Your reply is kept: check your connection and try again.");
     } finally {
@@ -142,22 +179,38 @@ export default function Home() {
     }
   };
   const applyOne = (c: Change) => {
-    setItems((cur) => applyChange(cur, c));
+    const next = applyChange(items, c);
+    setItems(next);
+    snap(`After reply: ${c.label}`, next);
     setChanges((cs) => (cs ?? []).filter((x) => x.id !== c.id));
     setAnnounce(`${c.label} updated from the client’s reply.`);
   };
   const dismissOne = (c: Change) => setChanges((cs) => (cs ?? []).filter((x) => x.id !== c.id));
   const applyAnswers = () => {
     const a = (changes ?? []).filter((c) => c.kind === "answers");
-    setItems((cur) => applyAll(cur, a));
+    const next = applyAll(items, a);
+    setItems(next);
+    snap(`After reply: ${a.length} answers`, next);
     setChanges((cs) => (cs ?? []).filter((c) => c.kind !== "answers"));
     setAnnounce(`${a.length} points confirmed from the client’s reply.`);
+  };
+  const applyPick = (choice: PickChoice) => {
+    if (!pick) return;
+    const c = choiceToChange(pick, choice, items);
+    const next = applyChange(items, c);
+    setItems(next);
+    snap(`After reply: ${c.label}`, next);
+    setPick(null);
+    setAnnounce(`${c.label} updated from the client’s reply.`);
   };
 
   const reset = () => {
     setReply("");
     setReplyAll("");
     setChanges(null);
+    setPick(null);
+    setUnmatched([]);
+    setVersions([]);
     setReplyError(null);
     setPhase("input");
     setData(null);
@@ -203,7 +256,7 @@ export default function Home() {
               <textarea
                 id="paste"
                 className="original mt-1 min-h-48 w-full rounded-[3px] border border-rule bg-paper p-4"
-                placeholder="Paste a client's message here: WhatsApp, email, or a voice-note transcript."
+                placeholder="Paste a client's message here: WhatsApp, email, or a voice-note transcript. Telugu-English and Hindi-English mixes are fine."
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 aria-describedby="paste-note paste-count"
@@ -212,6 +265,7 @@ export default function Home() {
                 <p id="paste-note">Emails and phone numbers are masked before analysis. Text is processed by an AI service. Nothing is stored.</p>
                 <p id="paste-count" className={`shrink-0 font-mono ${text.length > MAX_INPUT_CHARS ? "st-missing font-semibold" : ""}`}>{text.length.toLocaleString()} / {MAX_INPUT_CHARS.toLocaleString()}</p>
               </div>
+              <VoiceNote onText={(t) => { setText((cur) => (cur.trim() ? `${cur.trimEnd()}\n\n${t}` : t)); setError(null); }} />
               {error && <p role="alert" className="mt-3 border border-dotted border-missing p-3 st-missing">{error}</p>}
               <div className="mt-3 flex flex-wrap gap-3">
                 <button type="button" id="analyse" className="btn" disabled={!text.trim()} onClick={() => analyse(text)}>Analyse request <span aria-hidden="true">→</span></button>
@@ -238,6 +292,11 @@ export default function Home() {
                 <span className="tag text-accent">Basic mode </span>AI is unavailable, so this review uses rules only. Results may miss details.
               </p>
             )}
+            {data?.mode === "basic" && phase === "result" && /[\u0900-\u097F\u0C00-\u0C7F]/.test(analysed) && (
+              <p className="mb-4 border border-rule bg-sheet p-3 text-sm st-missing" role="alert">
+                This request has Hindi or Telugu text. Basic mode reads English only, so add an AI key before relying on this review.
+              </p>
+            )}
             <nav className="mb-4 flex gap-2 min-[1200px]:hidden print:hidden" aria-label="Sections">
               {([["review", "Review", "min-[900px]:hidden"], ["brief", "Brief", ""], ["questions", "Questions", ""]] as [Tab, string, string][]).map(([k, l, c]) => (
                 <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={`${c} min-h-11 flex-1 rounded-[3px] border px-3 font-semibold ${tab === k ? "border-accent bg-accent text-[var(--on-accent)]" : "border-rule bg-sheet"}`}>{l}</button>
@@ -247,7 +306,7 @@ export default function Home() {
             <div className="grid gap-6 min-[900px]:grid-cols-2 min-[1200px]:grid-cols-[1fr_1.1fr_1.2fr]">
               <section aria-labelledby="orig-h" className={`${tab === "review" ? "block" : "hidden"} min-[900px]:block print:hidden`}>
                 <div className="flex items-center justify-between">
-                  <h2 id="orig-h" className="tag text-ink-soft">Original request</h2>
+                  <h2 id="orig-h" tabIndex={-1} className="tag text-ink-soft outline-none focus-visible:outline focus-visible:outline-2">Original request</h2>
                   <button type="button" className="link min-h-11 text-sm min-[900px]:hidden" aria-expanded={origOpen} onClick={() => setOrigOpen((o) => !o)}>{origOpen ? "Collapse" : "Expand"}</button>
                 </div>
                 <div className={`${origOpen ? "block" : "hidden"} min-[900px]:block note mt-1 max-h-[calc(100vh-8rem)] overflow-auto`}>
@@ -287,6 +346,17 @@ export default function Home() {
                         markdown={briefToMarkdown(view.brief, view.questions, data?.packName ?? "", view.readiness)}
                         whatsapp={briefToWhatsApp(view.brief, view.questions, data?.packName ?? "")}
                       />
+                      <TranslatedBrief rows={view.brief} questions={view.questions} />
+                      <VersionHistory versions={versions} current={view.brief} />
+                      <ApprovalLink packName={data?.packName ?? ""} rows={view.brief} questions={view.questions} origin={origin} />
+                      <TemplateBar
+                        packName={data?.packName ?? ""}
+                        template={template}
+                        message={tplMsg}
+                        onSave={() => { setTplMsg(saveTemplate(pack.id, { extras: extras.map((e) => e.text), removed: Array.from(removed), savedAt: new Date().toISOString().slice(0, 10) }) ? "Template saved in this browser." : "Could not save: this browser blocks local storage."); setTplTick((t) => t + 1); }}
+                        onApply={() => { if (!template) return; setExtras(template.extras.map((t, i) => ({ id: `extra:tpl-${Date.now()}-${i}`, text: t, kind: "deliver" as const }))); setRemoved(new Set(template.removed.filter((id) => view.checklist.some((c) => c.id === id)))); setTplMsg("Template applied."); }}
+                        onForget={() => { forgetTemplate(pack.id); setTplTick((t) => t + 1); setTplMsg("Template forgotten."); }}
+                      />
                       <ChecklistEditor
                         entries={checklist}
                         checked={checked}
@@ -318,6 +388,10 @@ export default function Home() {
                         busy={replyBusy}
                         error={replyError}
                         changes={changes}
+                        pick={pick}
+                        unmatched={unmatched}
+                        onPick={applyPick}
+                        onDismissPick={() => setPick(null)}
                         limit={MAX_INPUT_CHARS}
                         onCheck={checkReply}
                         onApply={applyOne}

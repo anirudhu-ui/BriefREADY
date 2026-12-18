@@ -12,7 +12,9 @@
     "check:palette": "tsx scripts/check-palette.mts",
     "smoke": "tsx scripts/smoke.mts",
     "benchmark": "tsx scripts/benchmark.mts",
-    "eval:adaption": "tsx scripts/adaption-eval.mts"
+    "eval:adaption": "tsx scripts/adaption-eval.mts",
+    "review:sheet": "tsx scripts/review-sheet.mts",
+    "review:score": "tsx scripts/score-review.mts"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",

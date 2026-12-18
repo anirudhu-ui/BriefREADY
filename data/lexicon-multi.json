@@ -1,0 +1,62 @@
+[
+  {
+    "id": "mx-speed",
+    "kind": "vague",
+    "pattern": "(?<![\\p{L}\\p{M}\\p{N}])(?:jaldi|jald|turant|twaraga|tvaraga|tondaraga|जल्दी|तुरंत|త్వరగా|తొందరగా)(?![\\p{L}\\p{M}\\p{N}])",
+    "why": "This asks for speed but gives no date.",
+    "question": "You said \"{quote}\". Which exact date do you need it by?",
+    "slot": "deadline"
+  },
+  {
+    "id": "mx-reltime",
+    "kind": "vague",
+    "pattern": "(?<![\\p{L}\\p{M}\\p{N}])(?:agle (?:hafte|mahine|week|month)|vache (?:vaaram|vaaramlo|varam|nela|nelalo|week|month)|kuch dino(?:n)? (?:me|mein)|konni rojullo|अगले (?:हफ्ते|महीने)|వచ్చే (?:వారం|నెల))(?![\\p{L}\\p{M}\\p{N}])",
+    "why": "Relative time with no calendar date.",
+    "question": "You said \"{quote}\". Which calendar date is that?",
+    "slot": "deadline"
+  },
+  {
+    "id": "mx-approx",
+    "kind": "hedge",
+    "pattern": "(?<![\\p{L}\\p{M}\\p{N}])(?:lagbhag|kareeb|karib|takreeban|andaaza|andaza|sumaru|sumaaru|daadapu|dadapu|लगभग|करीब|సుమారు|దాదాపు)(?![\\p{L}\\p{M}\\p{N}])",
+    "why": "This is approximate, not firm.",
+    "question": "You said \"{quote}\". What is the firm figure or date?"
+  },
+  {
+    "id": "mx-maybe",
+    "kind": "hedge",
+    "pattern": "(?<![\\p{L}\\p{M}\\p{N}])(?:shayad|ho sakta|sochenge|dekhte hain|dekhenge|baad (?:me|mein) (?:batata|batati|bataenge|batayenge)|bahusa|chuddam|chooddam|tharvata cheptha(?:nu|mu)?|inka decide (?:cheyaledu|cheyyaledu)|pata nahi|pakka nahi|teliyadu|शायद|पता नहीं|बहुशा|बाद में बताएंगे|బహుశా|చూద్దాం|తెలియదు)(?![\\p{L}\\p{M}\\p{N}])",
+    "why": "The client has not decided this yet.",
+    "question": "You said \"{quote}\". Can you decide this now?"
+  },
+  {
+    "id": "mx-negation",
+    "kind": "hedge",
+    "pattern": "(?<![\\p{L}\\p{M}\\p{N}])(?:nahi|nahin|mat|vaddu|ledu|avasaram ledu|नहीं|मत|వద్దు|లేదు)(?![\\p{L}\\p{M}\\p{N}])",
+    "why": "This may be saying no to something, so check it.",
+    "question": "You wrote \"{quote}\". Should this be included or left out?"
+  },
+  {
+    "id": "mx-style",
+    "kind": "vague",
+    "pattern": "(?<![\\p{L}\\p{M}\\p{N}])(?:accha|achha|acha|sundar|badhiya|zabardast|mast|manchi ?ga|manchiga|bagundali|baagundali|अच्छा|अच्छी|सुंदर|बढ़िया|మంచిగా|అందంగా|బాగుండాలి)(?![\\p{L}\\p{M}\\p{N}])",
+    "why": "\"Good looking\" means different things to different people.",
+    "question": "What does \"{quote}\" look like to you? Please share two or three examples.",
+    "slot": "visual_style"
+  },
+  {
+    "id": "mx-some",
+    "kind": "vague",
+    "pattern": "(?<![\\p{L}\\p{M}\\p{N}])(?:thoda|thodi|kuch|konchem|koncham|konni|थोड़ा|थोड़ी|कुछ|కొంచెం|కొన్ని)(?![\\p{L}\\p{M}\\p{N}])",
+    "why": "The amount is not specified.",
+    "question": "You said \"{quote}\". How much or how many exactly?"
+  },
+  {
+    "id": "mx-cheap",
+    "kind": "vague",
+    "pattern": "(?<![\\p{L}\\p{M}\\p{N}])(?:sasta|saste|kam budget|thakkuva|takkuva|सस्ता|कम बजट|తక్కువ)(?![\\p{L}\\p{M}\\p{N}])",
+    "why": "This is not a figure.",
+    "question": "You said \"{quote}\". What amount should I plan for?",
+    "slot": "budget"
+  }
+]

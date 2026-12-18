@@ -1,4 +1,6 @@
 // Ranker, brief renderer (Gate E), checklist, readiness. Pure: runs on server and client.
+import { STRINGS, term } from "../i18n";
+import type { BriefLang } from "./language";
 import type { BriefRow, ChecklistEntry, Item, Pack, Priority, QuestionOut, Readiness, View } from "./types";
 
 export const TBC = "To be confirmed";
@@ -35,12 +37,29 @@ export function buildQuestions(items: Item[]): QuestionOut[] {
     });
 }
 
-export function buildBrief(items: Item[], pack: Pack): BriefRow[] {
+/** How the brief is shown: the developer's language, and a translation of each quote when one is available. */
+export interface ViewOptions {
+  lang?: BriefLang;
+  tr?: (quote: string) => string | undefined;
+}
+
+export function buildBrief(items: Item[], pack: Pack, opts: ViewOptions = {}): BriefRow[] {
+  const said = STRINGS[opts.lang ?? "en"].clientSaid;
   return pack.slots.map((s) => {
     const it = items.find((x) => x.slot === s.slot);
-    const value = it ? confirmedText(it) : undefined; // Gate E: confirmed only
-    const note = !value && it?.status === "unclear" && it.quote ? `client said “${it.quote}”` : undefined;
-    return { slot: s.slot, label: s.label, value, note, confirmed: Boolean(value), edited: it?.edited };
+    let value = it ? confirmedText(it) : undefined; // Gate E: confirmed only
+    let evidence: string | undefined;
+    if (it && value && opts.tr && !it.value?.trim()) {
+      // only the client's own words are translated, and the original stays beside the translation as evidence
+      const quotes = [it.quote, ...(it.more ?? []).map((m) => m.quote)].filter((q): q is string => Boolean(q));
+      const done = quotes.map((q) => opts.tr!(q));
+      if (quotes.length && done.every((t) => t !== undefined && t !== "")) {
+        value = done.join(", ");
+        evidence = quotes.join(", ");
+      }
+    }
+    const note = !value && it?.status === "unclear" && it.quote ? `${said} “${it.quote}”` : undefined;
+    return { slot: s.slot, label: s.label, value, note, confirmed: Boolean(value), edited: it?.edited, ...(evidence ? { evidence } : {}) };
   });
 }
 
@@ -58,8 +77,8 @@ export function buildChecklist(items: Item[], pack: Pack): ChecklistEntry[] {
   return out;
 }
 
-export function buildView(items: Item[], pack: Pack): View {
-  const brief = buildBrief(items, pack);
+export function buildView(items: Item[], pack: Pack, opts: ViewOptions = {}): View {
+  const brief = buildBrief(items, pack, opts);
   return {
     questions: buildQuestions(items),
     brief,
@@ -68,10 +87,12 @@ export function buildView(items: Item[], pack: Pack): View {
   };
 }
 
-export function briefToText(brief: BriefRow[], packName: string): string {
-  const lines = [`Draft brief (${packName})`, ""];
+export function briefToText(brief: BriefRow[], packName: string, lang: BriefLang = "en"): string {
+  const S = STRINGS[lang];
+  const lines = [`${S.draft} (${term(packName, lang)})`, ""];
   for (const r of brief) {
-    lines.push(`${r.label}: ${r.value ?? TBC}`);
+    lines.push(`${term(r.label, lang)}: ${r.value ?? S.tbc}`);
+    if (r.value && r.evidence) lines.push(`  (${S.clientWords}: “${r.evidence}”)`);
     if (!r.value && r.note) lines.push(`  (${r.note})`);
   }
   return lines.join("\n");
@@ -82,17 +103,18 @@ export function questionsToText(qs: QuestionOut[]): string {
   return ["Hi! A few quick questions so I can start on the right foot:", "", ...qs.map((q, i) => `${i + 1}. ${q.text}`), "", "Thanks!"].join("\n");
 }
 
-export function briefToMarkdown(brief: BriefRow[], questions: QuestionOut[], packName: string, readiness?: Readiness): string {
+export function briefToMarkdown(brief: BriefRow[], questions: QuestionOut[], packName: string, readiness?: Readiness, lang: BriefLang = "en"): string {
+  const S = STRINGS[lang];
   const done = brief.filter((r) => r.value);
   const open = brief.filter((r) => !r.value);
-  const lines = [`# Draft brief: ${packName}`, ""];
-  if (readiness) lines.push(`Readiness: ${readiness.confirmed} of ${readiness.total} decisions confirmed.`, "");
-  lines.push("## Confirmed", "");
-  lines.push(...(done.length ? done.map((r) => `- **${r.label}:** ${r.value}`) : ["- Nothing confirmed yet."]), "");
-  lines.push("## To be confirmed", "");
-  lines.push(...(open.length ? open.map((r) => `- **${r.label}:** ${r.note ?? "no mention in the request"}`) : ["- Nothing left."]), "");
-  lines.push("## Questions for the client", "");
-  lines.push(...(questions.length ? questions.map((q, i) => `${i + 1}. ${q.text}`) : ["Nothing left to ask."]), "");
+  const lines = [`# ${S.draft}: ${term(packName, lang)}`, ""];
+  if (readiness) lines.push(S.readiness(readiness.confirmed, readiness.total), "");
+  lines.push(`## ${S.confirmed}`, "");
+  lines.push(...(done.length ? done.map((r) => `- **${term(r.label, lang)}:** ${r.value}${r.evidence ? ` (${S.clientWords}: “${r.evidence}”)` : ""}`) : [`- ${S.nothingConfirmed}`]), "");
+  lines.push(`## ${S.toConfirm}`, "");
+  lines.push(...(open.length ? open.map((r) => `- **${term(r.label, lang)}:** ${r.note ?? S.noMention}`) : [`- ${S.nothingLeft}`]), "");
+  lines.push(`## ${S.questions}`, "");
+  lines.push(...(questions.length ? questions.map((q, i) => `${i + 1}. ${q.text}`) : [S.nothingToAsk]), "");
   return lines.join("\n");
 }
 

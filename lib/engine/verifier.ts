@@ -13,6 +13,8 @@ export interface Candidate {
   source: "rule" | "llm";
   hint?: [number, number];
   entry?: LexEntry;
+  noClause?: boolean; // skip the clause-level hedge check (see PackSlot.stable)
+  loose?: boolean; // came from a slot's vaguePatterns: loses to a firm or lexicon match for the same slot
 }
 
 export interface Verified {
@@ -27,6 +29,7 @@ export interface Verified {
   entry?: LexEntry;
   source: "rule" | "llm";
   snapped: boolean;
+  loose?: boolean;
 }
 
 export interface Confirmable {
@@ -121,7 +124,7 @@ export function verifyCandidates(text: string, nm: NormMap, cands: Candidate[], 
     let vague = c.entry?.kind === "vague";
     // Gate B
     if (status === "confirmed") {
-      const bad = checkConfirmable(quote, lexicon) ?? checkClause(text, loc.span, quote, lexicon);
+      const bad = checkConfirmable(quote, lexicon) ?? (c.noClause ? undefined : checkClause(text, loc.span, quote, lexicon));
       if (bad) {
         status = "unclear";
         reason = bad.reason;
@@ -149,6 +152,7 @@ export function verifyCandidates(text: string, nm: NormMap, cands: Candidate[], 
       entry,
       source: c.source,
       snapped: !loc.exact,
+      loose: c.loose,
     });
   }
   return out;

@@ -30,7 +30,7 @@ export function compareFollowUp(items: Item[], reply: Item[]): Change[] {
 
     if (r.status === "unclear") {
       // a reply that is still vague only matters where the brief has nothing firm yet
-      if (!curText && r.quote !== cur.quote) add({ ...base, kind: "vague", quote: r.quote, span: r.span, note: r.reason });
+      if (!curText && r.quote !== cur.quote) add({ ...base, kind: "vague", quote: r.quote, span: r.span, note: r.reason, nudge: r.question ?? cur.question });
       continue;
     }
 
@@ -62,7 +62,7 @@ export function applyChange(items: Item[], c: Change): Item[] {
       quote: c.quote,
       span: c.span,
       more: undefined,
-      value: undefined,
+      value: c.value,
       reason: undefined,
       question: undefined,
       vague: undefined,

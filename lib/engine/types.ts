@@ -34,6 +34,8 @@ export interface Change {
   span: [number, number]; // offsets in the (accumulated) reply text
   previous?: string; // what the brief says now for this point
   note?: string;
+  value?: string; // text the brief should print (set when the client's words are a short answer such as "yes" or "the second one")
+  nudge?: string; // a sharper question to send back when the reply is still vague
 }
 
 export interface QuestionOut {
@@ -50,6 +52,7 @@ export interface BriefRow {
   note?: string;
   confirmed: boolean;
   edited?: boolean;
+  evidence?: string; // the client's own words, when `value` is a translation of them
 }
 
 export interface ChecklistEntry {
@@ -84,8 +87,10 @@ export interface PackSlot {
   question: string;
   why?: string;
   kinds?: ("date" | "duration" | "money" | "responsibility")[];
-  patterns?: string[];
+  patterns?: string[]; // a match is a firm mention (still checked by the vague/hedge gates)
+  vaguePatterns?: string[]; // a match means the client touched the point but left it open ("not sure", "somewhere around"); a firm match wins over it
   deliverable?: boolean;
+  stable?: boolean; // a plain fact (who the client is, what is delivered): a hedge elsewhere in the clause does not make it vague
 }
 
 export interface Pack {

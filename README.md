@@ -69,19 +69,13 @@ flowchart TD
 | Gate | Rule |
 |---|---|
 | **A** | A quote must exist in the original text. Otherwise it is snapped to the nearest match or dropped. |
-<<<<<<< HEAD
-| **B** | Vague, hedged, approximate, relative or unit-less statements are demoted to Unclear. |
-=======
 | **B** | Vague, hedged, approximate, relative or unit-less statements are demoted to Unclear. A hedge in the same clause also demotes a point that looks firm on its own ("maybe 20k to 30k", "not sure if we need iOS", "just a rough idea of 40k"). |
->>>>>>> e5c03d8 (Add export dialog, particle globe, comic; fix deadline contradiction)
 | **C** | Missing items are slot-filled from a per-project-type checklist, never imagined by the model. |
 | **D** | A label must share a word with its quote. |
 | **E** | The brief is built from Confirmed items only. |
 
 The model can only propose `confirmed` or `unclear` items with an exact quote, and the UI always shows the **original** substring, never the model's copy. If no API keys are set, or the AI fails, the same pipeline runs on rules alone (**Basic mode**) and shows a banner.
 
-<<<<<<< HEAD
-=======
 ## Round 3 features
 
 - **Client follow-up check.** Paste the client's reply (or any later message). Points it settles flip to Confirmed with the client's own sentence as evidence and show what they were before. A different value for a confirmed point is flagged **Changes a confirmed point**; something added to a list (pages, features, platforms) is flagged **New request**; a reply that is still vague is flagged too. Nothing is applied without your click, and the reply is shown highlighted beside the original.
@@ -89,7 +83,19 @@ The model can only propose `confirmed` or `unclear` items with an exact quote, a
 - **Client answer form.** One click turns your open questions into a link. The client opens it on their phone, answers in plain boxes and sends the answers back (copy or WhatsApp). Paste that reply into **Client replied?** and the points flip to Confirmed. The questions travel in the URL fragment, so nothing is sent to or stored on a server, and the link carries only the questions, never the client's original message.
 - **Exports.** Copy for WhatsApp, download as Markdown, or print / save as PDF (print styles show only the brief and questions).
 
->>>>>>> e5c03d8 (Add export dialog, particle globe, comic; fix deadline contradiction)
+## Final-round features
+
+- **Voice notes.** Upload a voice note (WhatsApp `.opus`/`.ogg`, MP3, M4A, MP4, WAV, WEBM, FLAC; up to 4 MB) on the start screen or under *Client replied?*. It is transcribed with Groq Whisper (`GROQ_TRANSCRIBE_MODEL`) and the transcript lands in the text box, where you can fix misheard words before analysing. Audio is never stored or logged. Speech cannot be masked, so it goes to the speech provider as recorded.
+- **Hindi and Telugu mixed with English.** Requests in native or Latin script are accepted. The AI prompt keeps every quote in the client's own words; Hindi and Telugu hedges and vague words (for example *pata nahi*, *jaldi se jaldi*, *konchem*, *తెలియదు*) are flagged Unclear; Hindi and Telugu unit words (*hazaar*, *lakh*, *din*, *పేజీ*) count as units so amounts are not wrongly called unit-less. Basic mode reads English well and shows a warning for Hindi or Telugu text.
+- **Brief language.** Switch the brief and questions to English, Hindi or Telugu. The AI translates; the client's original words always stay beside each translation. A translation that changes a number or adds a link is dropped and the original is shown. Personal identifiers are masked before translating.
+- **Short replies.** In *Client replied?* number each line to match the questions (`1. 15 March`). A bare `yes`, `no` or `the second one` cannot be matched safely, so you pick which question it answers. Nothing is guessed.
+- **Reply nudges.** When a reply is still vague (`ASAP`), the card offers a sharper question to copy and send.
+- **Scope-change note.** A *New request* or *Changes a confirmed point* card has a Scope impact panel: type your hours and rate (a rule of thumb is shown as a starting point only) and copy a change note that is marked as an estimate, not a quote.
+- **Brief history.** Every time you apply something from a reply, a version is saved in the session. *Brief history* compares any two versions, or a version with the current brief, and copies the changes.
+- **Approval link.** Freezes the brief into a read-only link for the client (`/approve`). The brief lives in the URL fragment, so nothing is sent to or stored on a server. The client types a name and gets an approval text with a version fingerprint that both sides can compare.
+- **My checklist template.** Save the checklist items you add or remove as your own starting point for each of the seven project types. Stored in your browser only, and only when you click Save.
+- **Wider vague-word lists.** English, Hindi and Telugu hedges and vague terms were widened (`look good`, `reasonable`, `next week`, `the usual stuff`, ...).
+
 ## Features
 
 - Seven checklist packs: Website, App, Logo/branding, Video/graphics, Content/writing, Automation/data, and a Generic fallback.
@@ -132,14 +138,11 @@ No model id is hard-coded. Check ids in each provider's console before deploying
 |---|---|
 | `npm run dev` | Start the dev server |
 | `npm run build` | Production build, type-check included |
-<<<<<<< HEAD
-| `npm test` | Vitest: offsets, scanner, verifier gates, slot-fill, brief renderer, golden set |
-| `npm run test:e2e` | Playwright: paste sample, analyse, edit label, copy brief and questions |
-=======
 | `npm test` | Vitest: offsets, scanner, verifier gates, slot-fill, brief renderer, golden set, contradictions, follow-up check, exports, client form link |
 | `npm run test:e2e` | Playwright: paste sample, analyse, edit label, copy brief and questions |
 | `npm run eval:adaption` | Runs the 58 Adaption requests: pack detection and hard rules; writes `tests/golden/adaption-results.md` |
->>>>>>> e5c03d8 (Add export dialog, particle globe, comic; fix deadline contradiction)
+| `npm run review:sheet` | Writes `tests/golden/review-sheet.csv`: every slot of the 58 Adaption requests with the engine's label and a `your_status` column (the committed copy is filled with AI labels; a person can overwrite them) |
+| `npm run review:score` | Reads the filled sheet and reports slot agreement against human labels; writes `tests/golden/adaption-labels.json` |
 | `npm run benchmark` | Golden-set metrics in Basic mode (add `-- --ai` for AI mode); writes `benchmark-results.md` |
 | `npm run check:palette` | WCAG AA contrast for both themes, plus a hue ban (no 250 to 340 degrees) |
 | `npm run lint` | ESLint |
@@ -147,11 +150,7 @@ No model id is hard-coded. Check ids in each provider's console before deploying
 ## Project structure
 
 ```
-<<<<<<< HEAD
-app/                  Next.js app router: page, layout, /api/analyze route
-=======
-app/                  Next.js app router: page, layout, /api/analyze route, /reply client answer form
->>>>>>> e5c03d8 (Add export dialog, particle globe, comic; fix deadline contradiction)
+app/                  Next.js app router: page, layout, /api/analyze, /api/transcribe, /api/translate, /reply client form, /approve approval page
 components/           HighlightedText, ReviewBoard, ItemCard, BriefPane, Status
 lib/engine/           Pure TypeScript pipeline, shared by server and client
   scan.ts             Sentence offsets, dates, money, vague-term rules
@@ -159,24 +158,19 @@ lib/engine/           Pure TypeScript pipeline, shared by server and client
   verifier.ts         Evidence Lock gates A to E
   orchestrator.ts     Ties the scan, LLM and verifier together
   derive.ts, edit.ts  Brief, checklist and question rendering; inline edits
+  followup.ts         Client reply vs brief: answers, changes, new requests, vague
+  shortreply.ts       Numbered and one-word replies ("1. 15 March", "yes", "the second one")
+  versions.ts         Brief history and diff
+  scope.ts            Rule-of-thumb hours and the change note
+  translate.ts        Brief translation with number and link checks
+lib/snapshot.ts       Approval link payload and fingerprint
+lib/templates.ts      Saved checklist templates (browser only)
 data/                 Checklist packs (7) and the vague-term lexicon
 tests/                Unit, golden-set and Playwright e2e tests
 scripts/              Benchmark, palette check, smoke test
 docs/                 PRD, TRD, design notes
 ```
 
-<<<<<<< HEAD
-## Quality and evaluation
-
-The golden set in `tests/golden/` is **synthetic**: written by the team for testing, not real client messages. The golden test runs every request through the pipeline in Basic mode and fails if any displayed quote is not a substring of the original, or if a Confirmed item still contains a vague word.
-
-Latest benchmark (Basic mode, rules only, 12 synthetic records):
-
-| Split | Grounding rate | Slot agreement | Unclear recall | False-confirms |
-|---|---|---|---|---|
-| tune | 100% (36/36) | 89% (48/54) | 64% (7/11) | 1 |
-| holdout | 100% (21/21) | 67% (18/27) | 38% (3/8) | 0 |
-=======
 ## Performance
 
 - **Small client bundle:** 193 KB of JavaScript gzipped across all routes (measured from the production build). Date parsing with `chrono-node` runs only on the server; the browser uses a small day-and-month comparer, which removed about 64 KB gzipped from the client.
@@ -192,10 +186,11 @@ Latest benchmark (Basic mode, rules only, 12 synthetic records):
 
 | Split | Grounding rate | Slot agreement | Unclear recall | False-confirms |
 |---|---|---|---|---|
-| tune | 100% (36/36) | 91% (49/54) | 64% (7/11) | 1 |
-| holdout | 100% (21/21) | 63% (17/27) | 38% (3/8) | 0 |
->>>>>>> e5c03d8 (Add export dialog, particle globe, comic; fix deadline contradiction)
-| all | 100% (57/57) | 81% (66/81) | 53% (10/19) | 1 |
+| tune | 100% (39/39) | 96% (52/54) | 91% (10/11) | 1 |
+| holdout | 100% (23/23) | 74% (20/27) | 75% (6/8) | 0 |
+| all | 100% (62/62) | 89% (72/81) | 84% (16/19) | 1 |
+
+The vague-word lists were widened in the final round using the misses on these 12 records, **including the holdout**, so the holdout is no longer blind and these numbers flatter the engine. Before that change the figures were 81% slot agreement and 53% Unclear recall (63% and 38% on the holdout).
 
 Expected labels are an AI draft and have not yet been human-reviewed. Treat slot agreement and recall as indicative. Details are in [`benchmark-results.md`](benchmark-results.md).
 
@@ -203,36 +198,22 @@ Expected labels are an AI draft and have not yet been human-reviewed. Treat slot
 
 ### Golden-set rules
 
-<<<<<<< HEAD
-Each record in `tests/golden/golden.json` has an id, a `synthetic` flag, a project type, the request text, the expected label for every checklist slot, and a `tune` or `holdout` split. `npm test` (`golden.test.ts`) runs every record through the pipeline in Basic mode and enforces these rules:
-
-1. The set has at least 10 records, covers at least 6 project types, and every record is marked synthetic.
-=======
 Each record in `tests/golden/golden.json` (12, hand-built) and `tests/golden/adaption-golden.json` (58, generated with Adaption) has an id, a `synthetic` flag, a project type, the request text and a `tune` or `holdout` split. The hand-built records also carry an expected label for every checklist slot. `npm test` (`golden.test.ts`) runs all 70 requests through the pipeline in Basic mode and enforces these rules:
 
 1. The set has at least 70 records, covers all 7 project types, and every record is marked synthetic.
->>>>>>> e5c03d8 (Add export dialog, particle globe, comic; fix deadline contradiction)
 2. Every displayed quote is a substring of the original request (after normalisation), and its span slices back to exactly that quote.
 3. Missing items never carry a quote.
 4. A Confirmed item never contains a vague word from the lexicon.
 5. No result produces more than 7 questions.
 
-<<<<<<< HEAD
-`npm run benchmark` scores the same records against the expected labels: grounding rate, slot agreement, Unclear recall and false-confirms. Rules were tuned only on the `tune` split. The last 4 records are a `holdout` that was never tuned on.
-=======
 `npm run benchmark` scores the 12 hand-built records against their expected labels (table above). `npm run eval:adaption` runs the 58 Adaption records and reports pack detection and rule violations.
->>>>>>> e5c03d8 (Add export dialog, particle globe, comic; fix deadline contradiction)
 
 ### How Adaption was used
 
 Adaption generated **synthetic client requests only**. It is never part of the analysis pipeline.
 
 - **Pilot (10 rows):** `tests/golden/adaption-pilot.json`. Review found copied examples across rows (5 of 10 repeated the same "3 pages, actually 5" pattern), only 3 project types, and one mislabelled row. That is why the pilot is not used as ground truth.
-<<<<<<< HEAD
-- **Second batch (launched 10 Dec 2026):** one Adaption job per project type, 58 rows in total, matching the seven checklist packs. The pipeline reads the client message from the adapted `enhanced_prompt` field.
-=======
 - **Second batch (launched 10 Dec 2026):** one Adaption job per project type, 58 rows in total, matching the seven checklist packs. The pipeline reads the client message from the adapted `enhanced_prompt` field, and the job's project type is the label.
->>>>>>> e5c03d8 (Add export dialog, particle globe, comic; fix deadline contradiction)
 
 | Project type | Rows |
 |---|---|
@@ -246,23 +227,6 @@ Adaption generated **synthetic client requests only**. It is never part of the a
 
 Job ids and notes are in [`tests/golden/adaption-jobs.md`](tests/golden/adaption-jobs.md).
 
-<<<<<<< HEAD
-**Current status:** the benchmark above runs on the 12 hand-built records only. The seven Adaption exports are kept out of version control for now. In Round 3 they will be human-labelled, added as extra golden records with their own holdout, and run through the same rules and benchmark.
-
-## Privacy and security
-
-- Emails and phone numbers are masked, length-preserving, before any AI call, and the interface says that text is processed by an AI service.
-- Pasted text is treated as data, never instructions. Model output is schema-only, and all text is escaped when rendered.
-- Input size limit and per-IP rate limit on the API route.
-- Nothing is stored: no database, no accounts, no logging of request text.
-
-## Roadmap
-
-- **Answer-Back:** paste the client's reply and merge it into the brief, with the client's quote shown as evidence.
-- **Contradiction detection** within a single request.
-- **Exports** and a full accessibility pass.
-- **Adaption test data:** add the seven per-project-type Adaption datasets (58 rows) to the golden set, human-labelled before they count as ground truth, and re-run the benchmark.
-=======
 ### What the Adaption data changed in the engine
 
 The first run of the 58 requests, with no changes to the engine, showed that the hard rules held (0 violations) but that the checklist pack was wrong for 18 of 58 requests (69% correct overall). Reading the Confirmed points on the 42 tune requests found 14 that should not have been Confirmed. Fixes:
@@ -307,22 +271,15 @@ The first run of the 58 requests, with no changes to the engine, showed that the
 - **Accessibility pass:** screen-reader run-through of the new follow-up panel.
 - **Human labels for the Adaption data:** label expected slot statuses for the 58 requests, so slot agreement, Unclear recall and false-confirms are measured on 70 records instead of 12.
 - **Self-corrections as contradictions:** several Adaption requests change their own answer ("500 words. Actually, make it 700"); they are natural test cases for contradiction detection.
->>>>>>> e5c03d8 (Add export dialog, particle globe, comic; fix deadline contradiction)
 
 See [`docs/PRD.md`](docs/PRD.md) for the full requirements and [`docs/TRD.md`](docs/TRD.md) for the technical design.
 
 ## Known limitations
 
 - Gate A proves a quote exists, not that the model understood it. Every Confirmed point is shown beside its quote and is editable.
-<<<<<<< HEAD
-- English only, one request per run.
-- Rate limiting is in memory and resets per serverless instance.
-- Basic mode has narrower recall than AI mode; slots it cannot match show as Missing.
-=======
 - English only, one request per run. The follow-up check matches a reply to points by wording, so a bare "yes" or "the second one" is not understood.
 - Rate limiting is in memory and resets per serverless instance; behind no proxy at all, forwarded headers can be forged.
 - Basic mode has narrower recall than AI mode; slots it cannot match show as Missing. On the 42 Adaption tune requests it marks 425 of 648 checklist slots Missing, which is why it always fills the 7-question cap.
->>>>>>> e5c03d8 (Add export dialog, particle globe, comic; fix deadline contradiction)
 - Highlights that overlap another highlight are not drawn; their card still appears on the board.
 - Playwright e2e, a keyboard run-through and the 375 px layout still need a manual check in a real browser before each release.
 
@@ -337,3 +294,34 @@ See [`docs/PRD.md`](docs/PRD.md) for the full requirements and [`docs/TRD.md`](d
 
 **Team AGU**: Anirudh Upadhyay and Amathul Lubna.
 Built for *We Code Coders: TryHackingMe*, Round 2 "The Build".
+
+## Voice notes and mixed languages
+
+- **Voice note to brief:** upload a recording (OGG, OPUS, MP3, M4A, MP4, WAV, WEBM, FLAC, up to 4 MB). The transcript fills the request box; check it, then analyse. Needs `GROQ_API_KEY` and `GROQ_TRANSCRIBE_MODEL` (for example `whisper-large-v3`). Audio is sent to Groq unmasked.
+- **Mixed Telugu/Hindi-English:** paste as is. Quotes stay in the client's own words. Press **Translate brief** for English, Hindi or Telugu. Needs a Groq or Gemini key; Basic mode reads English only. Exports stay untranslated (use **Copy translation**).
+
+### Adaption requests
+
+58 synthetic requests generated with Adaption Labs (7 project types) run through the same hard rules: pack detection 55/58 (95%), 0 rule violations.
+
+`tests/golden/review-sheet.csv` lists every checklist slot of those requests (776 rows) with the engine's label and a `your_status` column. **That column was filled by an AI (Claude) from the request text, not by a person, and the labeller had seen the engine's output earlier, so it is not blind. Treat it as a second AI opinion until a person checks it.** `npm run review:score` compares the engine (Basic mode) with those labels:
+
+| Split | Labelled slots | Slot agreement | Unclear recall | False-confirms |
+|---|---|---|---|---|
+| tune | 560 | 76% (423/560) | 56% (76/135) | 3 |
+| holdout | 216 | 76% (164/216) | 49% (21/43) | 4 |
+| all | 776 | 76% (587/776) | 54% (97/178) | 7 |
+
+Of the 189 disagreements, 165 are slots the engine calls Missing that the labels call stated or vague, so Basic mode under-detects more than it over-claims. The 7 false confirmations are: "WhatsApp" read as an integration (2), "reel" read as the format (2), "daily" with an undecided schedule, "no script yet" read as a script, and a whole sentence read as a feature. To replace the AI labels with human ones, edit the `your_status` column and re-run the scorer.
+
+## Known limits
+
+- Gate A proves a quote exists in the original, not that the model understood it.
+- Basic mode has narrower recall and reads English best. AI mode has not been benchmarked.
+- Expected labels in the golden set, and the labels in the Adaption review sheet, are AI-written. No person has checked them yet.
+- Voice notes use one speech provider (Groq); there is no fallback. Translations are AI-written: numbers and links are checked, meaning is not.
+- Short-reply matching asks you to choose which question a bare "yes" answers. Free-text replies are matched by wording.
+- Scope-change hours are a rule of thumb you must replace with your own estimate.
+- Saved templates and brief history live in the browser session only; clearing site data removes templates.
+- The rate limiter is in memory and per server instance. English is the app's own interface language.
+- A manual keyboard, screen-reader and 375 px pass is still to be done: see [`docs/ACCESSIBILITY-CHECKLIST.md`](docs/ACCESSIBILITY-CHECKLIST.md).

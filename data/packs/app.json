@@ -33,8 +33,16 @@
       "question": "What is the business or organisation, and who are its customers?",
       "patterns": [
         "\\b(?:we|i)\\s+(?:run|own|manage|started|founded|operate)\\s+(?:a|an|the)?\\s*[^.!?\\n,]{3,60}?(?=\\s+(?:and|but|so|because|that|who)\\b|[,.!?\\n]|$)",
-        "\\bour\\s+(?:cafe|café|shop|store|company|startup|business|restaurant|clinic|studio|agency|firm|brand|school|ngo)\\b[^.!?\\n]{0,40}"
-      ]
+        "\\bour\\s+(?:cafe|café|shop|store|company|startup|business|restaurant|clinic|studio|agency|firm|brand|school|ngo)\\b[^.!?\\n]{0,40}",
+        "\\b(?:my|our|a|an|this|that)\\s+(?:(?!(?:for|to|and|with|that|of|in|on|at|from|by|but|or|so)\\b)[\\w'’-]+\\s+){0,4}(?<!online\\s)(?<!packaging\\s)(?:cafe|café|[a-z]*shop|store|boutique|bakery|business|company|startup|firm|agency|studio|academy|college|school|university|institute|clinic|hospital|restaurant|hotel|resort|kitchen|warehouse|factory|label|line|salon|gym|ngo|charity|foundation|center|centre|consultancy|practice|blog|series|rescue group|pharmacy|spa|brewery|hostel|farm|garage|lab|library|nursery|bistro|diner|pub|club|collective|cooperative|association|society)\\b(?:\\s+(?:cafe|café|[a-z]*shop|store|boutique|bakery|business|company|startup|firm|agency|studio|academy|college|school|university|institute|clinic|hospital|restaurant|hotel|resort|kitchen|warehouse|factory|label|line|salon|gym|ngo|charity|foundation|center|centre|consultancy|practice|blog|series|rescue group|pharmacy|spa|brewery|hostel|farm|garage|lab|library|nursery|bistro|diner|pub|club|collective|cooperative|association|society)\\b)*(?!\\s+(?:channel|posts?|sections?|pages?|articles?|feed))(?:\\s+in\\s+[a-z]{3,}\\b)?",
+        "\\b(?:my|our|a|an|this|that)\\s+(?:(?!(?:for|to|and|with|that|of|in|on|at|from|by|but|or|so)\\b)[\\w'’-]+\\s+){0,3}(?:housing|villa|hotel|construction|building|real estate|resort)\\s+project\\b(?:\\s+in\\s+[a-z]{3,}\\b)?",
+        "\\b(?:my|our)\\s+(?:e-?commerce|sales|marketing|design|support|operations|engineering|product)\\s+team\\b"
+      ],
+      "vaguePatterns": [
+        "\\b(?:my|our|the)\\s+(?:(?!(?:for|to|and|with|that|of|in|on|at|from|by|but|or|so)\\b)[\\w'’-]+\\s+){0,2}(?:brand|channel|page|art|event|fest|retreat|group|gallery|youtube video)\\b(?!\\s+(?:kit|identity|guidelines|book|colou?rs?))(?:\\s+in\\s+[a-z]{3,}\\b)?",
+        "\\b(?:a|an)\\s+(?:community|neighbou?rhood)\\s+group\\b"
+      ],
+      "stable": true
     },
     {
       "slot": "deliverable",
@@ -42,9 +50,11 @@
       "priority": 1,
       "question": "What exactly should we deliver: a new app, a prototype, an update to an existing app?",
       "patterns": [
-        "\\b(?:mobile app|android app|ios app|web app|app)\\b"
+        "\\b(?:mobile app|android app|ios app|web app|app)\\b",
+        "\\b(?:web application|portal|(?:management|booking|ordering) system)\\b"
       ],
-      "deliverable": true
+      "deliverable": true,
+      "stable": true
     },
     {
       "slot": "platforms",
@@ -53,6 +63,11 @@
       "question": "Which devices should it run on: Android, iPhone, web?",
       "patterns": [
         "\\b(?:android|ios|iphone|ipad|web|windows|mac)\\b(?:\\s*(?:and|&|,|\\+)\\s*(?:android|ios|iphone|web))*"
+      ],
+      "vaguePatterns": [
+        "\\b(?:not (?:yet )?(?:sure|decided|final(?:i[sz]ed)?|certain)|unsure|undecided|haven['’]?t (?:decided|listed|finali[sz]ed|figured|sorted)|don['’]?t know|no idea|still deciding|tbd|to be decided|figuring out)\\b[^.!?\\n]{0,50}\\b(?:platforms?|ios|android|tech stack|which tech)\\b[^.!?\\n,]{0,25}",
+        "\\b(?:platforms?|ios|android|tech stack|which tech)\\b[^.!?\\n]{0,40}\\b(?:not (?:yet )?(?:sure|decided|final(?:i[sz]ed)?|certain)|unsure|undecided|haven['’]?t (?:decided|listed|finali[sz]ed|figured|sorted)|don['’]?t know|no idea|still deciding|tbd|to be decided|figuring out)\\b[^.!?\\n,]{0,15}",
+        "\\b(?:mobile app|mobile application|react native|flutter|tech stack)\\b"
       ]
     },
     {
@@ -61,7 +76,13 @@
       "priority": 2,
       "question": "Who will use the app, and roughly how many people?",
       "patterns": [
-        "\\b(?:for|used by)\\s+(?:our\\s+)?(?:customers|students|staff|employees|drivers|patients|members|users|clients)\\b"
+        "\\b(?:for|used by)\\s+(?:our\\s+)?(?:customers|students|staff|employees|drivers|patients|members|users|clients)\\b",
+        "\\b(?:customers|students|users|members|drivers|staff|employees|patients|clients|managers?)\\s+(?:can|to|will|should|could)\\s+\\w+"
+      ],
+      "vaguePatterns": [
+        "\\b(?:not (?:yet )?(?:sure|decided|final(?:i[sz]ed)?|certain)|unsure|undecided|haven['’]?t (?:decided|listed|finali[sz]ed|figured|sorted)|don['’]?t know|no idea|still deciding|tbd|to be decided|figuring out)\\b[^.!?\\n]{0,50}\\b(?:users?|who will use)\\b[^.!?\\n,]{0,25}",
+        "\\b(?:users?|who will use)\\b[^.!?\\n]{0,40}\\b(?:not (?:yet )?(?:sure|decided|final(?:i[sz]ed)?|certain)|unsure|undecided|haven['’]?t (?:decided|listed|finali[sz]ed|figured|sorted)|don['’]?t know|no idea|still deciding|tbd|to be decided|figuring out)\\b[^.!?\\n,]{0,15}",
+        "\\b(?:student|community)\\s+(?:app|portal)\\b|\\bfor the (?:manager|owner|admin)s?\\b|\\bneighbou?rhood group\\b"
       ]
     },
     {
@@ -70,9 +91,15 @@
       "priority": 1,
       "question": "What are the three most important things a user must be able to do?",
       "patterns": [
-        "\\b(?:login|sign[- ]?up|payments?(?!\\s+(?:schedule|terms|plan|mode|date|milestones?))|notifications?|chat|maps?|booking|orders?|profile|dashboard|search|upload)\\b"
+        "\\b(?:login|sign[- ]?up|payments?(?!\\s+(?:schedule|terms|plan|mode|date|milestones?))|notifications?|chat|maps?|booking|orders?|profile|dashboard|search|upload)\\b",
+        "\\b(?:real-?time|automated|automatic(?:ally)?)\\s+(?:(?!and\\b|or\\b)[\\w-]+\\s*){1,3}",
+        "\\b(?:schedule|track|dispatch|book|generate|send|manage|post)\\w*\\s+(?:[\\w-]+\\s+){0,3}?(?:pickups?|deliver(?:y|ies)|stock|inventory|reports?|alerts?|rooms?|appointments?|attendance|orders|announcements?)\\b"
       ],
-      "deliverable": true
+      "deliverable": true,
+      "vaguePatterns": [
+        "\\b(?:not (?:yet )?(?:sure|decided|final(?:i[sz]ed)?|certain)|unsure|undecided|haven['’]?t (?:decided|listed|finali[sz]ed|figured|sorted)|don['’]?t know|no idea|still deciding|tbd|to be decided|figuring out)\\b[^.!?\\n]{0,50}\\b(?:features?|functionality)\\b[^.!?\\n,]{0,25}",
+        "\\b(?:features?|functionality)\\b[^.!?\\n]{0,40}\\b(?:not (?:yet )?(?:sure|decided|final(?:i[sz]ed)?|certain)|unsure|undecided|haven['’]?t (?:decided|listed|finali[sz]ed|figured|sorted)|don['’]?t know|no idea|still deciding|tbd|to be decided|figuring out)\\b[^.!?\\n,]{0,15}"
+      ]
     },
     {
       "slot": "accounts",
@@ -89,7 +116,11 @@
       "priority": 2,
       "question": "Should it connect to any existing system, payment service or data source?",
       "patterns": [
-        "\\b(?:api|razorpay|stripe|paypal|firebase|google sheets?|whatsapp|integration|existing (?:system|website|database))\\b"
+        "\\b(?:api|razorpay|stripe|paypal|firebase|google sheets?|(?:via|through|using|with) whatsapp|whatsapp (?:integration|api|business|notifications?|alerts?|bot)|integration|existing (?:system|website|database))\\b",
+        "\\b(?:uber|shopify|zapier|twilio|sendgrid|mailchimp|hubspot|quickbooks|tally|slack|google (?:maps|calendar|drive))\\b"
+      ],
+      "vaguePatterns": [
+        "\\bpayment gateways?\\b"
       ]
     },
     {
@@ -99,6 +130,18 @@
       "question": "Who will supply the content, logo and any existing code or designs, and by when?",
       "kinds": [
         "responsibility"
+      ],
+      "vaguePatterns": [
+        "\\b(?:not sure|unsure|haven['’]?t decided|don['’]?t know|undecided|still deciding|figuring out)\\b[^.!?\\n]{0,60}\\b(?:provid\\w*|suppl\\w*|photos?|images?|pictures?|text|content|copy|assets|files?|tagline|logo|footage|renders?|materials?)\\b[^.!?\\n,]{0,30}",
+        "\\b(?:if|whether)\\s+(?:i|we)\\s+(?:should\\s+|are\\s+|will\\s+)?(?:provid\\w*|suppl\\w*|send|write)\\b[^.!?\\n,]{0,50}",
+        "\\b(?:if|whether)\\s+you\\s+(?:can|could|will|need to)\\s+(?:handle|source|write|provide|supply)\\b[^.!?\\n,]{0,50}",
+        "\\bnot sure[^.!?\\n]{0,40}\\b(?:you need|need from me|from me)\\b[^.!?\\n,]{0,20}",
+        "\\b(?:provid\\w+|send\\w*|supply|shar\\w+)\\b[^.!?\\n]{0,50}\\b(?:later|sometime|eventually|at some point)\\b[^.!?\\n,]{0,20}",
+        "\\bhaven['’]?t (?:finali[sz]ed|decided)[^.!?\\n]{0,30}\\b(?:tagline|logo|copy|text|content|photos?|images?)\\b",
+        "\\bcontent migration\\b[^.!?\\n,]{0,40}|\\bmatch(?:es)? (?:my|our|the) brand\\b[^.!?\\n,]{0,20}"
+      ],
+      "patterns": [
+        "\\b(?:figma|canva|photos?|images?|designs?|logos?|assets?|content|text|copy|footage|brand guidelines)\\b[^.!?\\n,]{0,40}\\b(?:i|we)\\s+already\\s+have\\b"
       ]
     },
     {
@@ -109,13 +152,23 @@
       "patterns": [
         "\\bbrand (?:colou?rs?|guidelines)\\b[^.!?\\n]{0,30}",
         "\\b(?:dark mode|light theme|dark theme)\\b"
+      ],
+      "vaguePatterns": [
+        "\\b(?:high-?energy|energetic|punchy|luxe|luxurious|luxury|earthy|bold|vibrant|elegant|fancy|aesthetic|prestigious|polished|amazing)\\b[^.!?\\n,]{0,20}"
       ]
     },
     {
       "slot": "references",
       "label": "Reference examples",
       "priority": 3,
-      "question": "Can you share two or three examples you like?"
+      "question": "Can you share two or three examples you like?",
+      "patterns": [
+        "(?cs)\\b(?:like|similar to|inspired by)\\s+(?:the\\s+)?[\"“‘']?[A-Z][\\w.&-]*[\"”’']?(?:\\s+[A-Z][\\w.&-]*)?(?:['’]s(?:\\s+style)?)?(?:\\s+but\\s+(?:for\\s+[a-z]+|[a-z]+))?",
+        "(?cs)\\b(?:feel|look|vibe)s?\\s+(?:very\\s+|totally\\s+)?[\"“‘'][A-Z][\\w.&-]*[\"”’'](?:\\s+but\\s+for\\s+[a-z]+)?"
+      ],
+      "vaguePatterns": [
+        "\\b(?:like|similar to|inspired by)\\s+(?:the|that|those|this|one|some)\\b[^.!?\\n,]{0,50}"
+      ]
     },
     {
       "slot": "stores",
@@ -134,6 +187,14 @@
       "kinds": [
         "date",
         "duration"
+      ],
+      "vaguePatterns": [
+        "\\bby the time\\b[^.!?\\n,]{3,50}",
+        "\\bbefore\\s+(?:(?:the|next|this|our)\\s+)*(?:monsoon|festive|festival|diwali|eid|holi|christmas|new year|launch|holiday|season|summer|winter|wedding|exams?|term|semester)\\b[^.!?\\n,]{0,30}",
+        "\\bsoon-?ish\\b|\\bfast\\b",
+        "\\bno (?:real |strict |fixed |exact )?deadline\\b[^.!?\\n,]{0,40}",
+        "\\b(?:haven['’]?t|not) (?:fixed|decided|sure)\\b[^.!?\\n]{0,20}\\b(?:date|when|deadline)\\b",
+        "\\b(?:approx\\w*|around|about|roughly)\\s+(?:a\\s+|an\\s+|one\\s+|two\\s+|three\\s+|four\\s+|five\\s+|six\\s+|\\d+\\s+)(?:day|week|month)s?\\b"
       ]
     },
     {
@@ -143,6 +204,15 @@
       "question": "What is the budget for this project, as a firm number or range?",
       "kinds": [
         "money"
+      ],
+      "vaguePatterns": [
+        "\\b(?:haven['’]?t|have not|not|don['’]?t|do not|didn['’]?t|still)\\s+(?:\\w+\\s+){0,3}?(?:decided|sure|finali[sz]ed|fixed|approved|set|know|figuring)\\b[^.!?\\n]{0,40}\\bbudget\\b[^.!?\\n,]{0,30}",
+        "\\bbudget\\b[^.!?\\n]{0,50}\\b(?:not (?:yet )?(?:decided|final\\w*|set|fixed|sure)|flexible|negotiable|open to negotiation|depends?|depending|loose|tbd|to be decided)\\b[^.!?\\n,]{0,20}",
+        "\\bnot sure\\b[^.!?\\n]{0,40}\\bbudget\\b[^.!?\\n,]{0,30}",
+        "\\b(?:open to|up for)\\s+negotiation\\b|\\bnegotiable\\b",
+        "\\b(?:a few|couple of|few)\\s+(?:hundred|thousand)\\s+(?:dollars|rupees|bucks|usd|inr)\\b",
+        "\\bworth the (?:cost|price|money)\\b",
+        "\\bbudget\\b[^.!?\\n]{0,20}\\d[\\d,]*(?:\\s*(?:-|to)\\s*\\d[\\d,]*)?"
       ]
     },
     {
